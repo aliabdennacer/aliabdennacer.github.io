@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Abdennacer Echchayh — Lead UX/UI Designer, Qatar</title>
+<meta name="description" content="Lead UX/UI Designer based in Qatar. Bilingual Arabic and English products and RTL design systems for government and enterprise clients.">
+<meta name="theme-color" content="#F6F7F9">
+<script>
+/* set theme before first paint */
+(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%238A1538'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='3.4'%3E%3Cpath d='M16 29 23.5 11 31 29M18.8 23h9.4' stroke='%23F2C26B'/%3E%3Cpath d='M8 29 15.5 11 23 29M10.8 23h9.4' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS
+   Primitive → semantic. Everything below reads semantic tokens.
+   Contrast (WCAG) light: text/bg 17:1 · muted/bg 7:1 · accent/surface 9:1 · on-accent 9:1
+                   dark : text/bg 17:1 · muted/bg 8:1 · accent/surface 6:1 · on-accent 6:1
+   ========================================================= */
+:root{
+  --maroon-700:#8A1538; --maroon-600:#A31B45; --rose-400:#FF5C8A; --gold-500:#D9A441; --teal-700:#0A7266; --teal-300:#2DD4BF;
+  --font-ui:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Inter Tight","Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --font-ar:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+  --pad:clamp(1.25rem,4.5vw,3rem); --max:1240px; --header-h:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --lh:1.6;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#EEF0F4; --text:#0F1419; --muted:#4B5563; --border:#E1E5EB; --border-strong:#C9CFD8;
+  --accent:#8A1538; --on-accent:#FFFFFF; --accent-soft:#FBE9EF; --accent-text:#8A1538;
+  --ok:#0A7266; --ok-soft:#DDF4F0; --gold:#D9A441; --err:#B42318;
+  --grad-a:#8A1538; --grad-b:#D2365F;
+  --shadow:0 1px 2px rgba(15,20,25,.05),0 12px 32px -12px rgba(15,20,25,.14);
+  --shadow-lg:0 2px 4px rgba(15,20,25,.05),0 30px 60px -24px rgba(15,20,25,.28);
+  --glow-a:rgba(138,21,56,.16); --glow-b:rgba(217,164,65,.20);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0D11; --surface:#12151B; --surface-2:#181C24; --text:#F1F3F6; --muted:#A3ABB8; --border:#252B36; --border-strong:#38404E;
+  --accent:#FF5C8A; --on-accent:#0B0D11; --accent-soft:#2A1520; --accent-text:#FF7FA3;
+  --ok:#2DD4BF; --ok-soft:#10302C; --gold:#E3B15A; --err:#FF8A80;
+  --grad-a:#FF5C8A; --grad-b:#FFA27A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 30px 60px -24px rgba(0,0,0,.8);
+  --glow-a:rgba(255,92,138,.18); --glow-b:rgba(227,177,90,.12);
+}
+:lang(ar){--font-ui:var(--font-ar);--font-display:var(--font-ar);--lh:1.95}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-block-start:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:1.0625rem;line-height:var(--lh);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:lang(ar) *{letter-spacing:0 !important}
+:lang(ar) .mono,:lang(ar) .eyebrow,:lang(ar) .chip,:lang(ar) kbd{text-transform:none !important}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;inset-block-start:-100px;inset-inline-start:var(--pad);z-index:300;background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:var(--r-pill);font-weight:500;text-decoration:none}
+.skip:focus{inset-block-start:12px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.mono{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.04em}
+.i{width:1.15em;height:1.15em;flex:none}
+html[dir="rtl"] .i-dir{transform:scaleX(-1)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* section header */
+.sh{max-width:48rem;margin-block-end:clamp(2rem,5vw,3.5rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-block-end:1rem}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.sh h2{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+:lang(ar) .sh h2{font-weight:700;line-height:1.35}
+.sh p{margin-block-start:1rem;color:var(--muted);max-width:54ch}
+.grad{background:linear-gradient(100deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.7rem 1.35rem;border-radius:var(--r-pill);font-weight:500;font-size:.95rem;text-decoration:none;border:1px solid transparent;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 24px -10px var(--accent)}
+.btn-primary:hover{box-shadow:0 14px 28px -10px var(--accent)}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-sm{min-height:38px;padding:.45rem 1rem;font-size:.875rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--border);font-size:.78rem;font-weight:500;color:var(--text)}
+.chip.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent-text)}
+.chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.dot.live{box-shadow:0 0 0 0 var(--ok);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
+kbd{font-family:var(--font-mono);font-size:.7rem;padding:.12rem .4rem;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+.site-header{position:sticky;inset-block-start:0;z-index:100;height:var(--header-h);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-block-end:1px solid var(--border)}
+.site-header .wrap{height:100%;display:flex;align-items:center;gap:.75rem}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--font-display);font-weight:600;letter-spacing:-.02em}
+.logo svg{width:32px;height:32px}
+.logo span{display:none}
+@media (min-width:640px){.logo span{display:block}}
+.nav-links{display:none;margin-inline:auto;gap:.15rem;padding:.3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill)}
+.nav-links a{padding:.4rem .95rem;border-radius:var(--r-pill);font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
+@media (min-width:1000px){.nav-links{display:flex}}
+.tools{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem}
+@media (min-width:1000px){.tools{margin-inline-start:0}}
+.ibtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);color:var(--text);transition:border-color .2s,transform .2s}
+.ibtn:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.ibtn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+#theme .sun{display:none}#theme .moon{display:block}
+:root[data-theme="dark"] #theme .sun{display:block}:root[data-theme="dark"] #theme .moon{display:none}
+.search-btn{display:none;align-items:center;gap:.6rem;height:40px;padding-inline:.9rem .5rem;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.875rem}
+.search-btn:hover{border-color:var(--border-strong);color:var(--text)}
+@media (min-width:760px){.search-btn{display:inline-flex}.search-only{display:none}}
+.lang-btn{height:40px;padding-inline:1rem;border-radius:var(--r-pill);background:var(--text);color:var(--bg);font-weight:600;font-size:.85rem}
+.menu-btn{display:inline-grid}
+@media (min-width:1000px){.menu-btn{display:none}}
+.menu-panel{position:absolute;inset-inline:0;inset-block-start:100%;background:var(--bg);border-block-end:1px solid var(--border);padding:1rem var(--pad) 1.5rem;display:none}
+.menu-panel.open{display:grid;gap:.25rem}
+.menu-panel a{padding:.8rem .25rem;border-block-end:1px solid var(--border);font-size:1.25rem;font-weight:500;text-decoration:none;font-family:var(--font-display)}
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero{position:relative;padding-block:clamp(3rem,7vw,6rem) clamp(3rem,7vw,5rem);overflow:clip}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;inset-inline-end:-10%;inset-block-start:-20%;width:60vw;max-width:800px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow-a),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+.hero-bg::after{content:"";position:absolute;inset-inline-start:-10%;inset-block-end:-30%;width:50vw;max-width:700px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow-b),transparent 65%);animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%)}
+.hero-grid{position:relative;z-index:1;display:grid;gap:clamp(2.5rem,5vw,4rem);align-items:center}
+@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .9rem .35rem .75rem;border:1px solid var(--border);background:var(--surface);border-radius:var(--r-pill);font-size:.82rem;font-weight:500;margin-block-end:1.5rem;box-shadow:var(--shadow)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.02;max-width:15ch}
+:lang(ar) .hero h1{font-weight:700;line-height:1.3;font-size:clamp(2.4rem,5.6vw,4.6rem)}
+.lede{margin-block-start:1.5rem;font-size:clamp(1.1rem,.5vw + 1rem,1.3rem);color:var(--muted);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:2rem}
+.trust{display:flex;flex-wrap:wrap;gap:1.25rem 2.25rem;margin-block-start:2.5rem;padding-block-start:1.5rem;border-block-start:1px solid var(--border)}
+.trust li{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted)}
+.trust b{font-family:var(--font-display);font-size:1.9rem;font-weight:600;letter-spacing:-.04em;color:var(--text);line-height:1.1}
+
+/* live demo */
+.demo{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.demo-bar{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-block-end:1px solid var(--border);background:var(--surface-2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
+.demo-bar .mono{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;padding:3px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-pill)}
+.seg button{padding:.25rem .8rem;border-radius:var(--r-pill);font-size:.8rem;font-weight:600;color:var(--muted);min-height:30px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.demo-body{padding:clamp(1.25rem,3vw,1.75rem);display:grid;gap:1.1rem}
+.demo-body h3{font-family:var(--font-display);font-size:1.45rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+:lang(ar).demo-body h3{font-weight:700}
+.demo-body .sub{color:var(--muted);font-size:.92rem;margin-block-start:.15rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:500;color:var(--muted);padding-block-end:.6rem;border-block-end:3px solid var(--border);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-2);font-size:.7rem;flex:none}
+.steps li.on{color:var(--text);border-color:var(--accent)}
+.steps li.on::before{background:var(--accent);color:var(--on-accent)}
+.field{display:grid;gap:.4rem;font-size:.85rem;font-weight:500}
+.field input,.field select{font:inherit;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:.7rem .85rem;min-height:46px;width:100%}
+.field input::placeholder{color:var(--muted)}
+.demo-body .sum{display:grid;gap:.65rem;padding:1rem 1.1rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);margin:0}
+.demo-body .sum div{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem}
+.demo-body .sum dt{color:var(--muted)}.demo-body .sum dd{font-weight:500;text-align:end;margin:0}
+.btnrow{display:flex;gap:.6rem}.btnrow .btn{flex:1}
+.err{color:var(--err);font-size:.85rem;font-weight:500;margin-block-start:-.5rem}
+.field input[aria-invalid="true"]{border-color:var(--err)}
+.demo-body h3:focus{outline:0}
+.okico{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.ref{font-family:var(--font-mono);font-size:1.05rem;font-weight:500;letter-spacing:.04em}
+.steps li.done{color:var(--text);border-color:var(--ok)}.steps li.done::before{background:var(--ok);color:var(--bg);content:"✓"}
+
+/* live design-system demo (scoped tokens --p*) */
+.ds{display:grid;gap:1rem}
+.dsprev{--pbg:#F6F7F9;--psf:#FFFFFF;--ptx:#0F1419;--pmu:#4B5563;--pbd:#D5DAE1;--pa:#8A1538;--pf:#FFFFFF;--pr:14px;background:var(--pbg);color:var(--ptx);border:1px solid var(--pbd);border-radius:var(--r-md);padding:1rem;transition:background .3s,color .3s}
+.dscard{background:var(--psf);border:1px solid var(--pbd);border-radius:var(--pr);padding:1.1rem;display:grid;gap:.9rem;transition:border-radius .3s,background .3s}
+.dsrow{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.dsbadge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .65rem;border-radius:999px;background:var(--pa);color:var(--pf);font-size:.75rem;font-weight:600;transition:background .3s}
+.dsref{font-family:var(--font-mono);font-size:.75rem;color:var(--pmu)}
+.dscard h4{font-family:var(--font-display);font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin:0}
+:lang(ar) .dscard h4{font-weight:700}
+.dsmut{font-size:.82rem;color:var(--pmu)}
+.dsbar{height:8px;border-radius:999px;background:var(--pbd);overflow:hidden}
+.dsbar i{display:block;height:100%;width:70%;background:var(--pa);border-radius:inherit;transition:background .3s}
+.dsb{min-height:40px;padding:.45rem 1.05rem;border-radius:min(var(--pr),20px);font-weight:500;font-size:.9rem;border:1px solid var(--pa);transition:background .3s,border-radius .3s}
+.dsb.p{background:var(--pa);color:var(--pf)}
+.dsb.g{background:transparent;color:var(--ptx);border-color:var(--pbd)}
+.dsf{display:grid;gap:.3rem;font-size:.8rem;font-weight:500}
+.dsf input{font:inherit;font-weight:400;color:var(--ptx);background:var(--pbg);border:1px solid var(--pbd);border-radius:min(var(--pr),12px);padding:.55rem .75rem;min-height:40px;width:100%;transition:border-radius .3s}
+.dsf input::placeholder{color:var(--pmu)}
+.dssw{display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-size:.88rem}
+.sw{position:relative;width:42px;height:24px;border-radius:999px;background:var(--pbd);flex:none;transition:background .25s}
+.sw i{position:absolute;inset-block-start:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:var(--psf);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s var(--ease)}
+.sw[aria-checked="true"]{background:var(--pa)}
+.sw[aria-checked="true"] i{transform:translateX(18px)}
+[dir="rtl"] .sw[aria-checked="true"] i{transform:translateX(-18px)}
+.ctl{display:grid;gap:.75rem}
+.ctl-g{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.ctl-g>span{font-size:.78rem;font-weight:600;color:var(--muted);min-width:4.5rem}
+.ctl-g .opts{display:flex;gap:.4rem;flex-wrap:wrap}
+.opt{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);font-size:.8rem;font-weight:500;min-height:34px}
+.opt:hover{border-color:var(--text)}
+.opt[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.opt .sq{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.5)}
+.tok{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding:.55rem .8rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);overflow-wrap:anywhere}
+.demo-note{padding:.8rem 1.1rem;border-block-start:1px solid var(--border);color:var(--muted);background:var(--surface-2)}
+
+/* =========================================================
+   5. ABOUT (bento)
+   ========================================================= */
+.bento{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto)}}
+.tile{padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;transition:transform .35s var(--ease),border-color .3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.tile .k{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tile .big{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4rem);font-weight:600;letter-spacing:-.05em;line-height:1}
+.tile p.s{font-size:.92rem;color:var(--muted);line-height:1.45}
+.t-about{grid-column:1/-1}
+@media (min-width:900px){.t-about{grid-column:span 2;grid-row:span 2;padding:2rem}}
+.t-about h3{font-family:var(--font-display);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+:lang(ar) .t-about h3{font-weight:700;line-height:1.4}
+.t-about p{color:var(--muted)}
+.t-about .stack{display:grid;gap:1rem}
+.t-accent{background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000));color:var(--on-accent);border-color:transparent}
+:root[data-theme="dark"] .t-accent{background:linear-gradient(150deg,var(--accent),#C93E6A)}
+.t-accent .k,.t-accent p.s{color:inherit;opacity:.92}
+.langs li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:.45rem;border-block-end:1px solid var(--border);font-size:.92rem;font-weight:500}
+.langs li:last-child{border:0}
+.lvl{display:flex;gap:3px}.lvl i{width:16px;height:5px;border-radius:3px;background:var(--border-strong)}.lvl i.f{background:var(--accent)}
+.clock{font-family:var(--font-mono);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.t-wide{grid-column:1/-1}
+@media (min-width:900px){.t-wide{grid-column:span 2}}
+
+/* =========================================================
+   6. WORK
+   ========================================================= */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-end:1.75rem}
+.filters button{padding:.5rem 1rem;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:var(--surface);font-size:.875rem;font-weight:500;min-height:40px;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.projects{display:grid;gap:1.5rem}
+@media (min-width:800px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.proj:first-child{grid-column:1/-1}}
+.proj{overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s}
+.proj:hover{transform:translateY(-6px);border-color:var(--border-strong);box-shadow:var(--shadow-lg)}
+.proj[hidden]{display:none}
+.device{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface-2)}
+.device-bar{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;background:var(--surface-2);border-block-end:1px solid var(--border)}
+.device-bar .url{flex:1;min-width:0;height:22px;border-radius:var(--r-pill);background:var(--bg);border:1px solid var(--border);padding-inline:.7rem;display:flex;align-items:center;color:var(--muted);font-size:.7rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--accent-soft),var(--surface-2))}
+.screen .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:clamp(3rem,8vw,6rem);font-weight:700;letter-spacing:-.06em;color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.proj:hover .screen img{transform:scale(1.04)}
+.proj .pad{padding:clamp(1rem,2vw,1.4rem);padding-block-start:0}
+.proj .device{margin:clamp(.75rem,1.5vw,1rem);margin-block-end:1.1rem}
+.proj .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-block-end:.8rem}
+.proj h3{font-family:var(--font-display);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+:lang(ar) .proj h3{font-weight:700}
+.proj .desc{margin-block-start:.5rem;color:var(--muted);font-size:.95rem;max-width:52ch}
+.proj .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-block-start:1.1rem}
+.more{margin-block-start:3rem}
+.more h3{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-block-end:.75rem}
+.more a{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;align-items:center;padding:1rem .25rem;border-block-end:1px solid var(--border);text-decoration:none;transition:padding .3s var(--ease),background .2s}
+.more a:first-of-type{border-block-start:1px solid var(--border)}
+.more a:hover{padding-inline:.9rem;background:var(--surface)}
+.more .t{font-family:var(--font-display);font-weight:500;font-size:1.1rem;letter-spacing:-.02em}
+.more .mono{color:var(--muted)}
+
+/* dialog */
+dialog{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text);padding:0;max-width:min(920px,calc(100vw - 2rem));width:100%;max-height:calc(100dvh - 2rem);box-shadow:var(--shadow-lg);overflow:auto}
+dialog::backdrop{background:rgba(8,10,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dlg-head{position:sticky;inset-block-start:0;display:flex;justify-content:flex-end;padding:.75rem;background:linear-gradient(var(--surface),transparent);z-index:2}
+.dlg-body{padding:0 clamp(1.25rem,3vw,2.25rem) clamp(1.5rem,3vw,2.25rem);display:grid;gap:1.5rem;margin-block-start:-.5rem}
+.dlg-body h3{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;padding-block:1rem;border-block:1px solid var(--border)}
+@media (min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts dt{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-block-end:.2rem}
+.facts dd{font-weight:500;font-size:.95rem;line-height:1.35}
+.two{display:grid;gap:1.25rem}
+@media (min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.two h4{font-size:.78rem;font-weight:600;color:var(--accent-text);letter-spacing:.1em;text-transform:uppercase;margin-block-end:.4rem}
+
+/* =========================================================
+   7. RESUME / RELEASE NOTES
+   ========================================================= */
+.res-grid{display:grid;gap:clamp(2rem,5vw,4rem)}
+@media (min-width:1000px){.res-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.res-side{position:sticky;inset-block-start:calc(var(--header-h) + 2rem);align-self:start}}
+.res-sum{color:var(--muted);margin-block:1.25rem 1.75rem;max-width:44ch}
+.log{position:relative;display:grid;gap:1.25rem}
+.log::before{content:"";position:absolute;inset-inline-start:11px;inset-block:.5rem;width:2px;background:linear-gradient(var(--accent),var(--border) 40%);border-radius:2px}
+.rel{position:relative;padding-inline-start:2.75rem}
+.rel::before{content:"";position:absolute;inset-inline-start:4px;inset-block-start:1.6rem;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--border-strong)}
+.rel.latest::before{border-color:var(--accent);background:var(--accent)}
+.rel-card{padding:clamp(1.1rem,2vw,1.6rem)}
+.rel-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-block-end:.9rem}
+.ver{font-family:var(--font-mono);font-size:.78rem;font-weight:500;padding:.2rem .6rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)}
+.rel.latest .ver{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.rel-date{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+.rel h3{font-family:var(--font-display);font-size:clamp(1.25rem,2vw,1.55rem);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+:lang(ar) .rel h3{font-weight:700}
+.rel .co{color:var(--muted);font-size:.95rem;margin-block:.15rem .9rem}
+.rel ul{display:grid;gap:.5rem}
+.rel li{position:relative;padding-inline-start:1.1rem;font-size:.95rem;line-height:1.55}
+.rel li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.7em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.comp{display:grid;gap:1rem;margin-block-start:clamp(2.5rem,5vw,3.5rem)}
+@media (min-width:700px){.comp{grid-template-columns:repeat(2,1fr)}}
+.comp>div{padding:1.25rem}
+.comp dt{font-weight:600;font-size:.95rem;margin-block-end:.35rem}
+.comp dd{font-size:.9rem;color:var(--muted);line-height:1.5}
+.res-cols{display:grid;gap:1rem;margin-block-start:1rem}
+@media (min-width:700px){.res-cols{grid-template-columns:1fr 1fr}}
+.res-cols .card{padding:1.4rem}
+.res-cols h3,.res-tools h3{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-block-end:.75rem}
+.rl li{padding-block:.65rem;border-block-end:1px solid var(--border);font-size:.95rem;line-height:1.4;font-weight:500}
+.rl li:last-child{border:0}
+.rl li span{display:block;font-weight:400;color:var(--muted);font-size:.82rem;margin-block-start:.1rem}
+.res-tools{margin-block-start:1rem;padding:1.4rem}
+
+/* =========================================================
+   8. PROCESS (tabs)
+   ========================================================= */
+.proc{display:grid;gap:1.25rem}
+@media (min-width:900px){.proc{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.tablist{display:flex;gap:.5rem;overflow-x:auto;padding-block-end:.5rem;scrollbar-width:thin}
+@media (min-width:900px){.tablist{flex-direction:column;overflow:visible;padding:0}}
+.tab{display:flex;align-items:center;gap:.9rem;text-align:start;padding:.9rem 1.1rem;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);font-weight:500;white-space:nowrap;min-height:52px;transition:border-color .2s,background .2s}
+.tab .n{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+.tab:hover{border-color:var(--border-strong)}
+.tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tab[aria-selected="true"] .n{color:inherit;opacity:.7}
+.panel{padding:clamp(1.5rem,3.5vw,2.75rem);min-height:20rem;display:flex;flex-direction:column;gap:1rem;position:relative;overflow:hidden}
+.panel.swap>*{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel .num{font-family:var(--font-display);font-size:clamp(4rem,10vw,8rem);font-weight:600;letter-spacing:-.07em;line-height:.9;color:var(--accent-soft)}
+:root[data-theme="dark"] .panel .num{color:var(--accent-soft)}
+.panel h3{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+:lang(ar) .panel h3{font-weight:700}
+.panel p{color:var(--muted);max-width:52ch}
+.prog{height:4px;background:var(--surface-2);border-radius:4px;margin-block-start:auto;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));transform-origin:left;transform:scaleX(var(--p,.17));transition:transform .5s var(--ease)}
+html[dir="rtl"] .prog i{transform-origin:right}
+
+
+/* illustrations */
+.art svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .5s var(--ease)}
+.art .l{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .al{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.art .su{fill:var(--surface);stroke:var(--border-strong);stroke-width:2}
+.art .so{fill:var(--accent-soft)}
+.art .a{fill:var(--accent)}
+.art .mu{fill:var(--border-strong)}
+.art .g{fill:var(--gold)}
+.art .t{font-family:var(--font-display);font-weight:700;fill:var(--text)}
+.art .ck{fill:none;stroke:var(--on-accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.panel .pm{display:grid;gap:1.5rem;align-items:center}
+@media (min-width:760px){.panel .pm{grid-template-columns:minmax(0,1fr) minmax(0,250px)}}
+.panel .pt{display:flex;flex-direction:column;gap:1rem}
+.panel .art{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem;max-width:320px;width:100%;justify-self:center}
+.rule .art{height:92px}
+.rule .art svg{height:100%;width:100%}
+.rule:hover .art svg{transform:translateY(-4px)}
+
+/* =========================================================
+   9. RULES
+   ========================================================= */
+.rules{display:grid;gap:1rem}
+@media (min-width:700px){.rules{grid-template-columns:repeat(2,1fr)}.rule:last-child{grid-column:1/-1}}
+@media (min-width:1000px){.rules{grid-template-columns:repeat(3,1fr)}.rule:last-child{grid-column:auto}.rule:nth-child(4),.rule:nth-child(5){grid-column:span 1}}
+.rule{padding:1.5rem;display:grid;gap:1.25rem;align-content:space-between;min-height:190px;transition:transform .35s var(--ease),border-color .3s}
+.rule:hover{transform:translateY(-4px);border-color:var(--accent)}
+.rule .q{color:var(--muted);font-weight:500}
+.rule .a{font-family:var(--font-display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+:lang(ar) .rule .a{font-weight:700;line-height:1.4}
+.rule .a::before{content:"→ ";color:var(--accent-text)}
+html[dir="rtl"] .rule .a::before{content:"← "}
+
+/* =========================================================
+   10. SERVICES
+   ========================================================= */
+.svcs{display:grid;gap:1rem}
+@media (min-width:700px){.svcs{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.svcs{grid-template-columns:repeat(3,1fr)}}
+.svc{padding:1.6rem;display:flex;flex-direction:column;gap:1rem;transition:transform .35s var(--ease),border-color .3s}
+.svc:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.svc .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.svc h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+:lang(ar) .svc h3{font-weight:700}
+.svc p{color:var(--muted);font-size:.95rem;flex:1}
+.svc .price{display:flex;align-items:baseline;gap:.5rem;font-size:.85rem;color:var(--muted)}
+.svc .price b{font-family:var(--font-display);font-size:1.7rem;color:var(--text);letter-spacing:-.04em}
+.svc.custom{background:var(--text);color:var(--bg);border-color:transparent}
+.svc.custom p{color:inherit;opacity:.85}
+.svc.custom .ico{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg)}
+.svc.custom .btn-primary{background:var(--bg);color:var(--text);box-shadow:none}
+
+/* =========================================================
+   11. CONTACT + FOOTER
+   ========================================================= */
+.cta-card{position:relative;overflow:hidden;padding:clamp(2rem,6vw,4.5rem);border-radius:calc(var(--r-lg) + 8px);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#000));color:var(--on-accent);box-shadow:var(--shadow-lg)}
+:root[data-theme="dark"] .cta-card{background:linear-gradient(135deg,#FF5C8A,#C93E6A)}
+.cta-card::before{content:"";position:absolute;inset-inline-end:-8%;inset-block-start:-30%;width:min(60vw,560px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--on-accent) 30%,transparent);box-shadow:0 0 0 60px color-mix(in srgb,var(--on-accent) 6%,transparent),0 0 0 120px color-mix(in srgb,var(--on-accent) 4%,transparent)}
+.cta-card>*{position:relative}
+.cta-card h2{font-family:var(--font-display);font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.04;max-width:16ch}
+:lang(ar) .cta-card h2{font-weight:700;line-height:1.3}
+.cta-card p{margin-block-start:1.25rem;max-width:48ch;opacity:.95}
+.mail-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:2rem}
+.cta-card .btn-light{background:var(--on-accent);color:var(--accent)}
+:root[data-theme="dark"] .cta-card .btn-light{background:#0B0D11;color:#FF7FA3}
+.cta-card .btn-line{border-color:color-mix(in srgb,var(--on-accent) 60%,transparent);color:var(--on-accent)}
+.cta-card .btn-line:hover{background:color-mix(in srgb,var(--on-accent) 14%,transparent)}
+.cta-card :focus-visible{outline-color:var(--on-accent)}
+.site-footer{padding-block:2.5rem;border-block-start:1px solid var(--border);color:var(--muted);font-size:.9rem}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.site-footer a{color:var(--text)}
+.toast{position:fixed;inset-block-end:1.25rem;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 2rem);z-index:400;background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:var(--r-pill);font-size:.9rem;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:none}
+
+/* command palette */
+#pal{margin-block-start:12vh;padding:0;max-width:min(600px,calc(100vw - 2rem))}
+.pal-in{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-block-end:1px solid var(--border)}
+.pal-in input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;font-size:1.05rem;outline:0}
+.pal-in input::placeholder{color:var(--muted)}
+.pal-list{max-height:min(50vh,360px);overflow:auto;padding:.5rem}
+.pal-g{padding:.6rem .75rem .25rem;font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.pal-list [role="option"]{display:flex;align-items:center;gap:.75rem;padding:.65rem .75rem;border-radius:var(--r-sm);cursor:pointer;font-size:.95rem}
+.pal-list [role="option"][aria-selected="true"]{background:var(--accent-soft);color:var(--accent-text)}
+.pal-empty{padding:1.5rem;text-align:center;color:var(--muted)}
+.pal-foot{padding:.65rem 1.1rem;border-block-start:1px solid var(--border);color:var(--muted);font-size:.78rem;background:var(--surface-2)}
+
+/* =========================================================
+   12. STILL MODE / REDUCED MOTION
+   ========================================================= */
+html[data-still="true"] *,html[data-still="true"] *::before,html[data-still="true"] *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+html[data-still="true"] .rv{opacity:1 !important;transform:none !important}
+@media (prefers-reduced-motion:reduce){
+  html:not([data-still]) *,html:not([data-still]) *::before,html:not([data-still]) *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  html:not([data-still]) .rv{opacity:1 !important;transform:none !important}
+}
+@media print{.site-header,.skip,.toast,.hero-bg{display:none}.rv{opacity:1 !important;transform:none !important}}
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-6 4 12 2-6h5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 1 1 4 0v6m0 0 4 1a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-4-2l-3-4a2 2 0 0 1 3-2l1 1"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11l2 2 3-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ali Abdennacer Echchayh — home" data-i18n-aria="logo.aria">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B01E4C"/><stop offset="1" stop-color="#6E0F2C"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"><path d="M16 29 23.5 11 31 29M18.8 23h9.4" stroke="#F2C26B"/><path d="M8 29 15.5 11 23 29M10.8 23h9.4" stroke="#fff"/></g></svg>
+      <span><bdi>Ali Abdennacer</bdi></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary" data-i18n-aria="nav.aria">
+      <a href="#work" data-sec="work" data-i18n="nav.work">Work</a>
+      <a href="#about" data-sec="about" data-i18n="nav.about">About</a>
+      <a href="#resume" data-sec="resume" data-i18n="nav.resume">Résumé</a>
+      <a href="#process" data-sec="process" data-i18n="nav.process">Process</a>
+      <a href="#services" data-sec="services" data-i18n="nav.services">Services</a>
+      <a href="#contact" data-sec="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="search-btn" id="palOpen" type="button" aria-haspopup="dialog"><svg class="i"><use href="#i-search"/></svg><span data-i18n="search">Search</span><kbd id="kbdHint">Ctrl K</kbd></button>
+      <button class="ibtn search-only" id="palOpen2" type="button" aria-label="Search" data-i18n-aria="search"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="ibtn" id="still" type="button" aria-pressed="false" aria-label="Still mode" data-i18n-aria="still"><svg class="i"><use href="#i-motion"/></svg></button>
+      <button class="ibtn" id="theme" type="button" aria-label="Switch theme" data-i18n-aria="theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+      <button class="lang-btn" id="lang" type="button" lang="ar" aria-label="العربية">عربي</button>
+      <button class="ibtn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu" data-i18n-aria="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="menu-panel" id="menuPanel">
+      <a href="#work" data-i18n="nav.work">Work</a><a href="#about" data-i18n="nav.about">About</a><a href="#resume" data-i18n="nav.resume">Résumé</a>
+      <a href="#process" data-i18n="nav.process">Process</a><a href="#services" data-i18n="nav.services">Services</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-sec-id="top" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><div class="grid-lines"></div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status rv"><span class="dot live" aria-hidden="true"></span><span data-i18n="h.status">Open to freelance and full-time work</span></p>
+      <h1 id="h1" class="rv" style="--d:.05s" data-i18n="h.h1">Products in Arabic and English, <span class="grad">designed together.</span></h1>
+      <p class="lede rv" style="--d:.12s" data-i18n="h.lede">I'm <bdi>Ali Abdennacer Echchayh</bdi>, a Lead UX/UI Designer based in Qatar. I design bilingual platforms and RTL design systems, mostly for government and enterprise clients.</p>
+      <div class="cta rv" style="--d:.2s">
+        <a class="btn btn-primary" href="#work"><span data-i18n="h.cta1">See my work</span><svg class="i i-dir"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf" download><svg class="i"><use href="#i-dl"/></svg><span data-i18n="h.cta2">Download CV</span></a>
+      </div>
+      <ul class="trust rv" style="--d:.28s">
+        <li><b>10</b><span data-i18n="t.y">years of experience</span></li>
+        <li><b>20+</b><span data-i18n="t.c">companies and clients</span></li>
+        <li><b>50+</b><span data-i18n="t.p">projects delivered</span></li>
+      </ul>
+    </div>
+
+    <div class="demo rv" style="--d:.15s" role="group" aria-label="Live design system demo" data-i18n-aria="demo.aria">
+      <div class="demo-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono" data-i18n="demo.t">Try the design system</span>
+        <div class="seg" role="group" aria-label="Demo language"><button type="button" id="dEn" aria-pressed="true">EN</button><button type="button" id="dAr" aria-pressed="false" lang="ar">ع</button></div>
+      </div>
+      <div class="demo-body" id="demoBody" dir="ltr" lang="en"></div>
+      <p class="demo-note mono" data-i18n="demo.note">Change the colour or corners, or switch language. Everything updates together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT (bento) ============ -->
+<section class="sec" id="about" data-sec-id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow" data-i18n="about.k">About</p><h2 id="about-h" data-i18n="about.h">A decade of designing for Arabic and English users.</h2></div>
+    <div class="bento">
+      <div class="card tile t-about rv">
+        <div class="stack">
+          <h3 data-i18n="about.t">I design for Arabic and English from the first sketch.</h3>
+          <p data-i18n="about.p1">I'm a Lead UX/UI Designer based in Qatar. For ten years I've designed digital platforms that have to work in Arabic and English at once, right-to-left and left-to-right, mostly for government and enterprise clients.</p>
+          <p data-i18n="about.p2">I started my career in Morocco and I also work in French. I build interactive prototypes so teams can try an idea before anyone writes a spec.</p>
+        </div>
+        <div class="chips"><span class="chip accent" data-i18n="c.1">Bilingual EN/AR</span><span class="chip" data-i18n="c.2">Design systems</span><span class="chip" data-i18n="c.3">Dashboards</span><span class="chip" data-i18n="c.4">AI products</span></div>
+      </div>
+      <div class="card tile rv" style="--d:.05s"><span class="k" data-i18n="b.y.k">Experience</span><span class="big">10</span><p class="s" data-i18n="b.y">Years designing digital products</p></div>
+      <div class="card tile t-accent rv" style="--d:.1s"><span class="k" data-i18n="b.p.k">Delivered</span><span class="big">50+</span><p class="s" data-i18n="b.p">Projects for government, enterprise and consumer clients</p></div>
+      <div class="card tile rv" style="--d:.15s"><span class="k" data-i18n="b.c.k">Companies</span><span class="big">20+</span><p class="s" data-i18n="b.c">Companies and clients I've worked with</p></div>
+      <div class="card tile rv" style="--d:.2s"><span class="k" data-i18n="b.a.k">AI workflow</span><span class="big">26</span><p class="s" data-i18n="b.a">AI agents in my design workflow</p></div>
+      <div class="card tile rv" style="--d:.1s">
+        <span class="k" data-i18n="b.l.k">Languages</span>
+        <ul class="langs">
+          <li><span data-i18n="l.ar">Arabic</span><span class="lvl" aria-label="Fluent" data-i18n-aria="l.ar.a"><i class="f"></i><i class="f"></i><i class="f"></i></span></li>
+          <li><span data-i18n="l.en">English</span><span class="lvl" aria-label="Professional" data-i18n-aria="l.pro.a"><i class="f"></i><i class="f"></i><i></i></span></li>
+          <li><span data-i18n="l.fr">French</span><span class="lvl" aria-label="Professional" data-i18n-aria="l.pro.a"><i class="f"></i><i class="f"></i><i></i></span></li>
+        </ul>
+      </div>
+      <div class="card tile rv" style="--d:.15s"><span class="k" data-i18n="b.t.k">Doha · local time</span><span class="clock" id="clock" dir="ltr">--:--</span><p class="s" data-i18n="b.t">I reply in English, Arabic or French</p></div>
+      <div class="card tile t-wide rv" style="--d:.2s">
+        <span class="k" data-i18n="b.tools">Daily tools</span>
+        <div class="chips"><span class="chip">Figma</span><span class="chip">Figma Make</span><span class="chip">FigJam</span><span class="chip">Jira</span><span class="chip">Hotjar</span><span class="chip">Mixpanel</span><span class="chip">Claude Code</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="sec" id="work" data-sec-id="work" aria-labelledby="work-h" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow" data-i18n="work.k">Work</p><h2 id="work-h" data-i18n="work.h">Selected case studies</h2><p data-i18n="work.p">These come from my Behance profile. Open a card for a quick summary, or go straight to the full case study.</p></div>
+    <div class="filters rv" role="group" aria-label="Filter projects" data-i18n-aria="work.f">
+      <button type="button" data-f="all" aria-pressed="true" data-i18n="f.all">All</button>
+      <button type="button" data-f="sys" aria-pressed="false" data-i18n="f.sys">Design systems</button>
+      <button type="button" data-f="hr" aria-pressed="false" data-i18n="f.hr">HR &amp; enterprise</button>
+      <button type="button" data-f="bank" aria-pressed="false" data-i18n="f.bank">Banking &amp; mobile</button>
+      <button type="button" data-f="re" aria-pressed="false" data-i18n="f.re">Real estate</button>
+    </div>
+    <div class="projects" id="projects">
+      <!-- COVERS are hotlinked from Behance; swap each <img src> for your own file if you prefer. -->
+      <article class="card proj rv" data-cat="hr">
+        <div class="device"><div class="device-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">behance.net/gallery/259344967</span></div><div class="screen"><span class="ph" aria-hidden="true">M</span><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/960d10259344967.6b0fff7d33e53.jpg" alt="Cover of Meridian HR: a bilingual HR system" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></div></div>
+        <div class="pad">
+          <div class="tags"><span class="chip accent" data-i18n="pl.sub1">HR system · Concept</span><span class="chip mono">2026</span></div>
+          <h3>Meridian HR</h3>
+          <p class="desc" data-i18n="p1.sub">A bilingual HR system, designed in English and Arabic RTL.</p>
+          <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-open><span data-i18n="m.det">Details</span><svg class="i i-dir"><use href="#i-arrow"/></svg></button><a class="btn btn-primary btn-sm" href="https://www.behance.net/gallery/259344967/Meridian-HR-a-bilingual-HR-system" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <div class="pd" hidden>
+          <h3>Meridian HR: a bilingual HR system</h3>
+          <dl class="facts"><div><dt data-i18n="m.role">Role</dt><dd data-i18n="m.lead">Lead UX/UI Designer</dd></div><div><dt data-i18n="m.year">Year</dt><dd>2026</dd></div><div><dt data-i18n="m.scope">Scope</dt><dd data-i18n="p1.scope">HR system, dashboards, bilingual UI</dd></div><div><dt data-i18n="m.fields">Fields</dt><dd data-i18n="p1.fields">Interaction Design · UI/UX · Web Design</dd></div></dl>
+          <div class="two"><div><h4 data-i18n="m.ch">Challenge</h4><p data-i18n="p1.ch">Make workforce data easy to read for HR teams who work in Arabic and English.</p></div><div><h4 data-i18n="m.out">Outcome</h4><p data-i18n="p1.out">A bilingual HR system, presented end to end as a Behance case study.</p></div></div>
+          <p><a class="btn btn-primary" href="https://www.behance.net/gallery/259344967/Meridian-HR-a-bilingual-HR-system" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="card proj rv" data-cat="sys" style="--d:.05s">
+        <div class="device"><div class="device-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">behance.net/gallery/259282335</span></div><div class="screen"><span class="ph" aria-hidden="true">U</span><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ae7f32259282335.6b0e5aec206f5.jpg" alt="Cover of Unknown Design System: Bilingual, Token-Driven UI" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></div></div>
+        <div class="pad">
+          <div class="tags"><span class="chip accent" data-i18n="pl.sub2">Design system</span><span class="chip mono">2026</span></div>
+          <h3>Unknown Design System</h3>
+          <p class="desc" data-i18n="p2.sub">A bilingual, token-driven UI system.</p>
+          <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-open><span data-i18n="m.det">Details</span><svg class="i i-dir"><use href="#i-arrow"/></svg></button><a class="btn btn-primary btn-sm" href="https://www.behance.net/gallery/259282335/Unknown-Design-System-Bilingual-Token-Driven-UI" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <div class="pd" hidden>
+          <h3>Unknown Design System: Bilingual, Token-Driven UI</h3>
+          <dl class="facts"><div><dt data-i18n="m.role">Role</dt><dd data-i18n="m.lead">Lead UX/UI Designer</dd></div><div><dt data-i18n="m.year">Year</dt><dd>2026</dd></div><div><dt data-i18n="m.scope">Scope</dt><dd data-i18n="p2.scope">Tokens, components, bilingual UI</dd></div><div><dt data-i18n="m.fields">Fields</dt><dd data-i18n="p2.fields">Interaction Design · UI/UX · Web Design</dd></div></dl>
+          <div class="two"><div><h4 data-i18n="m.ch">Challenge</h4><p data-i18n="p2.ch">Keep one interface language consistent across English and Arabic, driven entirely by design tokens.</p></div><div><h4 data-i18n="m.out">Outcome</h4><p data-i18n="p2.out">A token-driven bilingual design system, also available as assets on Behance.</p></div></div>
+          <p><a class="btn btn-primary" href="https://www.behance.net/gallery/259282335/Unknown-Design-System-Bilingual-Token-Driven-UI" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="card proj rv" data-cat="hr" style="--d:.05s">
+        <div class="device"><div class="device-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">behance.net/gallery/228845879</span></div><div class="screen"><span class="ph" aria-hidden="true">S</span><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/10276a228845879.Y3JvcCwxNTc4LDEyMzQsMCwxOQ.jpg" alt="Cover of Sahl QAF – HR Self Services Hub (UX Case Study)" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></div></div>
+        <div class="pad">
+          <div class="tags"><span class="chip accent" data-i18n="pl.sub3">HR self-service</span></div>
+          <h3>Sahl QAF</h3>
+          <p class="desc" data-i18n="p3.sub">An HR self-service hub, presented as a UX case study.</p>
+          <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-open><span data-i18n="m.det">Details</span><svg class="i i-dir"><use href="#i-arrow"/></svg></button><a class="btn btn-primary btn-sm" href="https://www.behance.net/gallery/228845879/Sahl-QAF-HR-Self-Services-Hub-(UX-Case-Study)" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <div class="pd" hidden>
+          <h3>Sahl QAF – HR Self Services Hub (UX Case Study)</h3>
+          <dl class="facts"><div><dt data-i18n="m.role">Role</dt><dd data-i18n="m.lead">Lead UX/UI Designer</dd></div><div><dt data-i18n="m.scope">Scope</dt><dd data-i18n="p3.scope">HR self-service, UX case study</dd></div><div><dt data-i18n="m.fields">Fields</dt><dd data-i18n="p3.fields">UI/UX · Web Design · Product Design</dd></div></dl>
+          <div class="two"><div><h4 data-i18n="m.ch">Challenge</h4><p data-i18n="p3.ch">Bring everyday HR requests together in one self-service hub for employees.</p></div><div><h4 data-i18n="m.out">Outcome</h4><p data-i18n="p3.out">A full UX case study of the HR self-services hub.</p></div></div>
+          <p><a class="btn btn-primary" href="https://www.behance.net/gallery/228845879/Sahl-QAF-HR-Self-Services-Hub-(UX-Case-Study)" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="card proj rv" data-cat="re" style="--d:.1s">
+        <div class="device"><div class="device-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">behance.net/gallery/231305439</span></div><div class="screen"><span class="ph" aria-hidden="true">S</span><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/fbb406231305439.Y3JvcCwxNTYxLDEyMjAsMCww.jpg" alt="Cover of Sell Property Service - SAK (UX Case Study)" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></div></div>
+        <div class="pad">
+          <div class="tags"><span class="chip accent" data-i18n="pl.sub4">Property service</span></div>
+          <h3>SAK: Sell Property</h3>
+          <p class="desc" data-i18n="p4.sub">A sell-property service, presented as a UX case study.</p>
+          <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-open><span data-i18n="m.det">Details</span><svg class="i i-dir"><use href="#i-arrow"/></svg></button><a class="btn btn-primary btn-sm" href="https://www.behance.net/gallery/231305439/Sell-Property-Service-SAK-(UX-Case-Study)" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <div class="pd" hidden>
+          <h3>Sell Property Service - SAK (UX Case Study)</h3>
+          <dl class="facts"><div><dt data-i18n="m.role">Role</dt><dd data-i18n="m.lead">Lead UX/UI Designer</dd></div><div><dt data-i18n="m.scope">Scope</dt><dd data-i18n="p4.scope">Service flow, UX case study</dd></div><div><dt data-i18n="m.fields">Fields</dt><dd data-i18n="p4.fields">Product Design · UI/UX · Web Design</dd></div></dl>
+          <div class="two"><div><h4 data-i18n="m.ch">Challenge</h4><p data-i18n="p4.ch">Make selling a property online feel clear, simple and trustworthy.</p></div><div><h4 data-i18n="m.out">Outcome</h4><p data-i18n="p4.out">A UX case study of the sell-property service flow.</p></div></div>
+          <p><a class="btn btn-primary" href="https://www.behance.net/gallery/231305439/Sell-Property-Service-SAK-(UX-Case-Study)" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="card proj rv" data-cat="bank" style="--d:.05s">
+        <div class="device"><div class="device-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">behance.net/gallery/86984923</span></div><div class="screen"><span class="ph" aria-hidden="true">C</span><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/49a11886984923.5da9de53b346e.jpg" alt="Cover of CIH Bank App Redesign UI/UX" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></div></div>
+        <div class="pad">
+          <div class="tags"><span class="chip accent" data-i18n="pl.sub5">Mobile banking</span><span class="chip mono">2019</span></div>
+          <h3>CIH Bank App</h3>
+          <p class="desc" data-i18n="p5.sub">A redesign of the CIH Bank mobile application.</p>
+          <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-open><span data-i18n="m.det">Details</span><svg class="i i-dir"><use href="#i-arrow"/></svg></button><a class="btn btn-primary btn-sm" href="https://www.behance.net/gallery/86984923/CIH-Bank-App-Redesign-UIUX" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <div class="pd" hidden>
+          <h3>CIH Bank App Redesign UI/UX</h3>
+          <dl class="facts"><div><dt data-i18n="m.role">Role</dt><dd data-i18n="m.lead">Lead UX/UI Designer</dd></div><div><dt data-i18n="m.year">Year</dt><dd>2019</dd></div><div><dt data-i18n="m.scope">Scope</dt><dd data-i18n="p5.scope">Mobile banking, UX/UI redesign</dd></div><div><dt data-i18n="m.fields">Fields</dt><dd data-i18n="p5.fields">UI/UX · Interaction Design · Web Design</dd></div></dl>
+          <div class="two"><div><h4 data-i18n="m.ch">Challenge</h4><p data-i18n="p5.ch">Improve the everyday UX of the CIH Bank mobile banking app.</p></div><div><h4 data-i18n="m.out">Outcome</h4><p data-i18n="p5.out">A redesigned CIH Bank mobile application with UX improvements.</p></div></div>
+          <p><a class="btn btn-primary" href="https://www.behance.net/gallery/86984923/CIH-Bank-App-Redesign-UIUX" target="_blank" rel="noopener"><span data-i18n="m.link">View the case study on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="more rv">
+      <h3 data-i18n="more.k">Also on Behance</h3>
+      <a href="https://www.behance.net/gallery/85294879/UXUI-Project-for-RH-Management" target="_blank" rel="noopener"><span class="mono">06</span><span class="t">UX/UI Project for RH Management</span><span class="mono" data-i18n="mt1">HR management</span></a>
+      <a href="https://www.behance.net/gallery/89784689/Train-Reservation-App-ONCF-UIUX-Design" target="_blank" rel="noopener"><span class="mono">07</span><span class="t">Train Reservation App ONCF - UI/UX Design</span><span class="mono" data-i18n="mt2">Mobile app</span></a>
+      <a href="https://www.behance.net/gallery/151106689/Swipe-Banking-App-for-Teenagers-(UX-Case-Study)" target="_blank" rel="noopener"><span class="mono">08</span><span class="t">Swipe - Banking App for Teenagers (UX Case Study)</span><span class="mono" data-i18n="mt3">Mobile banking</span></a>
+      <a href="https://www.behance.net/gallery/151122219/Redesigned-JDC-(UXUI)" target="_blank" rel="noopener"><span class="mono">09</span><span class="t">Redesigned JDC (UX/UI)</span><span class="mono" data-i18n="mt4">Redesign</span></a>
+      <a href="https://www.behance.net/gallery/100590603/Sapphire-Design-System-UI-Kit" target="_blank" rel="noopener"><span class="mono">10</span><span class="t">Sapphire Design System - UI Kit</span><span class="mono" data-i18n="mt5">Design system</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUME / RELEASE NOTES ============ -->
+<section class="sec" id="resume" data-sec-id="resume" aria-labelledby="res-h" style="padding-block-start:0">
+  <div class="wrap res-grid">
+    <aside class="res-side">
+      <div class="sh rv" style="margin:0"><p class="eyebrow" data-i18n="res.k">Résumé</p><h2 id="res-h" data-i18n="res.h">Release notes for a decade of work.</h2></div>
+      <p class="res-sum rv" data-i18n="res.sum">Six roles over ten years, from graphic design in Rabat to leading product design for government and enterprise platforms in Qatar. I've led and mentored a team of 3 designers.</p>
+      <p class="rv"><a class="btn btn-primary" href="Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf" download><svg class="i"><use href="#i-dl"/></svg><span data-i18n="res.dl">Download the CV (PDF)</span></a></p>
+    </aside>
+    <div>
+      <ol class="log">
+        <li class="rel latest rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v6.0</span><span class="chip ok" data-i18n="res.latest">Latest</span><span class="rel-date" data-i18n="j1.d">Jan 2023 – Present</span></div><h3 data-i18n="j1.r">Lead UX/UI Consultant</h3><p class="co"><bdi>Cloud Resources</bdi> · <span data-i18n="j1.p">Doha, Qatar</span></p><ul data-i18n="j1.u"><li>Lead end-to-end product design for 20+ government and enterprise web and mobile platforms in Qatar, from discovery and research to final UI.</li><li>Own bilingual English/Arabic (RTL) delivery: mirrored layouts, Arabic typography and localisation QA.</li><li>Design AI-powered products, including conversational assistant and document-drafting experiences, with clear trust, review and editing patterns.</li><li>Design data-heavy dashboards and internal admin portals that turn complex regulatory and operational data into clear screens.</li><li>Redesigned information-only websites into transactional products with online booking, purchase and payment flows.</li><li>Build and maintain Figma design systems (tokens, variables, components) so teams ship consistent screens faster.</li><li>Set up an AI-assisted design workflow of 26 specialised agents across 6 departments, shortening the time from brief to a testable prototype.</li></ul></div></li>
+        <li class="rel rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v5.0</span><span class="rel-date" data-i18n="j2.d">Feb 2020 – Jan 2023</span></div><h3 data-i18n="j2.r">Senior UX/UI Consultant</h3><p class="co"><bdi>Maltem Consulting Group</bdi> · <span data-i18n="j2.p">Casablanca, Morocco</span></p><ul data-i18n="j2.u"><li>Designed web and mobile products for clients across several industries, from research to high-fidelity UI.</li><li>Ran user research and usability testing to find pain points and validate design decisions.</li><li>Delivered wireframes, user flows and interactive prototypes for client sign-off.</li></ul></div></li>
+        <li class="rel rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v4.0</span><span class="rel-date" data-i18n="j3.d">Feb 2019 – Feb 2020</span></div><h3 data-i18n="j3.r">Senior UX/UI Designer</h3><p class="co"><bdi>Sofrecom (Orange Group)</bdi> · <span data-i18n="j3.p">Rabat, Morocco</span></p><ul data-i18n="j3.u"><li>Led UI design on digital products, applying accessibility and usability standards.</li><li>Ran user interviews and usability tests to refine products before release.</li></ul></div></li>
+        <li class="rel rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v3.0</span><span class="rel-date" data-i18n="j4.d">Jun 2018 – Jan 2019</span></div><h3 data-i18n="j4.r">UI/UX Designer</h3><p class="co"><bdi>Errandani Real Estate</bdi> · <span data-i18n="j4.p">Rabat, Morocco</span></p><ul data-i18n="j4.u"><li>Redesigned the website and mobile app experience based on user research, increasing user engagement.</li></ul></div></li>
+        <li class="rel rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v2.0</span><span class="rel-date" data-i18n="j5.d">Oct 2017 – May 2018</span></div><h3 data-i18n="j5.r">UI/UX Designer</h3><p class="co"><bdi>Real IT</bdi> · <span data-i18n="j5.p">Fes, Morocco</span></p><ul data-i18n="j5.u"><li>Designed wireframes and prototypes and worked with developers to make sure designs could be built as intended.</li></ul></div></li>
+        <li class="rel rv"><div class="card rel-card"><div class="rel-top"><span class="ver">v1.0</span><span class="rel-date" data-i18n="j6.d">Nov 2016 – Aug 2017</span></div><h3 data-i18n="j6.r">Graphic Designer / Community Manager</h3><p class="co"><bdi>Be Brand</bdi> · <span data-i18n="j6.p">Rabat, Morocco</span></p><ul data-i18n="j6.u"><li>Created visual content and ran the social media strategy, increasing brand visibility and engagement.</li></ul></div></li>
+      </ol>
+
+      <dl class="comp">
+        <div class="card rv"><dt data-i18n="cp1.t">Design leadership</dt><dd data-i18n="cp1.d">Design direction, team mentoring, design reviews, stakeholder workshops, roadmap and scope planning.</dd></div>
+        <div class="card rv"><dt data-i18n="cp2.t">UX</dt><dd data-i18n="cp2.d">User research, interviews, usability testing, information architecture, user flows, journey mapping, wireframing.</dd></div>
+        <div class="card rv"><dt data-i18n="cp3.t">UI &amp; systems</dt><dd data-i18n="cp3.d">High-fidelity UI, interaction design, Figma design systems (tokens, variables, components, Auto Layout), responsive web and mobile.</dd></div>
+        <div class="card rv"><dt data-i18n="cp4.t">Arabic / RTL</dt><dd data-i18n="cp4.d">Bilingual EN/AR products, RTL layout mirroring, Arabic typography and localisation QA.</dd></div>
+        <div class="card rv"><dt data-i18n="cp5.t">Accessibility</dt><dd data-i18n="cp5.d">WCAG 2.1 AA, accessible components.</dd></div>
+        <div class="card rv"><dt data-i18n="cp6.t">Delivery</dt><dd data-i18n="cp6.d">Agile/Scrum, Jira, BRD-to-design translation, working with BAs and engineers.</dd></div>
+        <div class="card rv"><dt data-i18n="cp7.t">Code &amp; AI</dt><dd data-i18n="cp7.d">HTML, CSS, JavaScript, Figma Make, AI-assisted design workflows with Claude Code.</dd></div>
+        <div class="card rv"><dt data-i18n="cp8.t">Industries</dt><dd data-i18n="cp8.d">Government and public sector, telecom, automotive (rental and sales), real estate, sports, AI products, consulting.</dd></div>
+      </dl>
+
+      <div class="res-cols">
+        <div class="card rv"><h3 data-i18n="res.cert">Certifications</h3><ul class="rl">
+          <li>Google UX Design Certificate<span>Google</span></li><li>UX/UI Design Certificate<span>Interaction Design Foundation</span></li><li>Scrum Master Certified (SMC)<span>International Agile Institute</span></li><li>Project Management Certificate<span>Google</span></li><li>Rapid Developer<span>Mendix</span></li><li>Digital Advertising and Email Marketing<span>HubSpot Academy</span></li></ul></div>
+        <div class="card rv"><h3 data-i18n="res.edu">Education</h3><ul class="rl" data-i18n="edu.u">
+          <li>Bachelor's in Digital Marketing<span>WESFORD Business School · 2023 – 2024</span></li><li>Bachelor's in Digital Marketing &amp; E-Commerce<span>Supemir IT &amp; Management School · 2023 – 2024</span></li><li>Associate Degree in Digital Communication and Media<span>Specialized Institute of Applied Technologies · 2013 – 2015</span></li></ul></div>
+      </div>
+      <div class="card res-tools rv"><h3 data-i18n="res.tools">Tools</h3><div class="chips"><span class="chip">Figma</span><span class="chip">Figma Make</span><span class="chip">FigJam</span><span class="chip">Liferay DXP</span><span class="chip">Adobe XD</span><span class="chip">Sketch</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">InVision</span><span class="chip">Jira</span><span class="chip">Trello</span><span class="chip">Hotjar</span><span class="chip">Google Analytics</span><span class="chip">Mixpanel</span><span class="chip">Claude Code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="sec" id="process" data-sec-id="process" aria-labelledby="proc-h" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow" data-i18n="proc.k">Process</p><h2 id="proc-h" data-i18n="proc.h">How I work, step by step</h2></div>
+    <div class="proc rv">
+      <div class="tablist" role="tablist" aria-label="Design process" aria-orientation="vertical" id="tablist" data-i18n-aria="proc.aria"></div>
+      <div class="card panel" id="panel" role="tabpanel" tabindex="0" aria-live="polite">
+        <div class="pm">
+          <div class="pt">
+            <span class="num" id="pNum" aria-hidden="true">01</span>
+            <h3 id="pT">Research</h3>
+            <p id="pD"></p>
+            <div class="chips" id="pO"></div>
+          </div>
+          <div class="art" id="pArt" aria-hidden="true"></div>
+        </div>
+        <div class="prog" aria-hidden="true"><i id="pProg"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section class="sec" id="rules" data-sec-id="rules" aria-labelledby="rules-h" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow" data-i18n="rules.k">Principles</p><h2 id="rules-h" data-i18n="rules.h">How I make design decisions.</h2></div>
+    <div class="rules">
+      <div class="card rule rv"><div class="art" aria-hidden="true"><svg viewBox="0 0 200 90"><rect class="su" x="10" y="8" width="80" height="74" rx="10" opacity=".7"/><rect class="mu" x="20" y="18" width="60" height="4" rx="2"/><rect class="mu" x="20" y="26" width="48" height="4" rx="2"/><rect class="mu" x="20" y="34" width="56" height="4" rx="2"/><rect class="mu" x="20" y="42" width="40" height="4" rx="2"/><rect class="mu" x="20" y="50" width="60" height="4" rx="2"/><rect class="mu" x="20" y="58" width="52" height="4" rx="2"/><rect class="mu" x="20" y="66" width="44" height="4" rx="2"/><rect class="su" style="stroke:var(--accent)" x="108" y="8" width="82" height="74" rx="10"/><rect class="a" x="120" y="22" width="42" height="9" rx="4.5"/><rect class="mu" x="120" y="40" width="58" height="5" rx="2.5"/><rect class="a" x="120" y="58" width="36" height="14" rx="7"/></svg></div><p class="q" data-i18n="c1q">Clarity or density?</p><p class="a" data-i18n="c1a">Clarity.</p></div>
+      <div class="card rule rv" style="--d:.05s"><div class="art" aria-hidden="true"><svg viewBox="0 0 200 90"><rect class="su" x="10" y="8" width="78" height="74" rx="10"/><rect class="a" x="20" y="20" width="30" height="7" rx="3.5"/><rect class="mu" x="20" y="38" width="58" height="5" rx="2.5"/><rect class="mu" x="20" y="50" width="44" height="5" rx="2.5"/><rect class="so" x="20" y="62" width="58" height="12" rx="6"/><path class="l" d="M100 12v66" stroke-dasharray="3 4" opacity=".5"/><circle class="a" cx="100" cy="45" r="4.5"/><rect class="su" x="112" y="8" width="78" height="74" rx="10"/><rect class="a" x="150" y="20" width="30" height="7" rx="3.5"/><rect class="mu" x="122" y="38" width="58" height="5" rx="2.5"/><rect class="mu" x="136" y="50" width="44" height="5" rx="2.5"/><rect class="so" x="122" y="62" width="58" height="12" rx="6"/></svg></div><p class="q" data-i18n="c2q">Translate or mirror?</p><p class="a" data-i18n="c2a">Both, from day one.</p></div>
+      <div class="card rule rv" style="--d:.1s"><div class="art" aria-hidden="true"><svg viewBox="0 0 200 90"><rect class="su" x="14" y="8" width="62" height="74" rx="8" opacity=".7"/><rect class="mu" x="24" y="20" width="34" height="5" rx="2.5"/><rect class="mu" x="24" y="32" width="42" height="4" rx="2"/><rect class="mu" x="24" y="42" width="38" height="4" rx="2"/><rect class="mu" x="24" y="52" width="42" height="4" rx="2"/><rect class="mu" x="24" y="62" width="30" height="4" rx="2"/><path class="al" d="M86 45h28M106 38l8 7-8 7"/><rect class="su" style="stroke:var(--accent)" x="124" y="6" width="46" height="78" rx="10"/><rect class="so" x="132" y="16" width="30" height="26" rx="5"/><rect class="a" x="132" y="60" width="30" height="12" rx="6"/><circle class="al" cx="154" cy="66" r="9" opacity=".5"/><circle class="g" cx="154" cy="66" r="3.5"/></svg></div><p class="q" data-i18n="c3q">Spec or prototype?</p><p class="a" data-i18n="c3a">Prototype first, then spec.</p></div>
+      <div class="card rule rv"><div class="art" aria-hidden="true"><svg viewBox="0 0 200 90"><rect class="su" x="12" y="10" width="56" height="32" rx="8"/><rect class="mu" x="22" y="20" width="30" height="5" rx="2.5"/><rect class="mu" x="22" y="30" width="20" height="4" rx="2"/><rect class="su" style="stroke:var(--accent)" x="72" y="10" width="56" height="32" rx="8"/><rect class="a" x="82" y="20" width="30" height="5" rx="2.5"/><rect class="mu" x="82" y="30" width="20" height="4" rx="2"/><rect class="su" x="132" y="10" width="56" height="32" rx="8"/><rect class="mu" x="142" y="20" width="30" height="5" rx="2.5"/><rect class="mu" x="142" y="30" width="20" height="4" rx="2"/><rect class="su" x="12" y="50" width="56" height="32" rx="8"/><rect class="su" x="72" y="50" width="56" height="32" rx="8"/><rect class="so" x="132" y="50" width="56" height="32" rx="8"/><circle class="a" cx="160" cy="66" r="6"/></svg></div><p class="q" data-i18n="c4q">Ornament or structure?</p><p class="a" data-i18n="c4a">Structure first. Decoration has to earn its place.</p></div>
+      <div class="card rule rv" style="--d:.05s"><div class="art" aria-hidden="true"><svg viewBox="0 0 200 90"><path class="l" d="M86 45H58M114 45h28M100 31V20M100 59v10" opacity=".6"/><circle class="a" cx="100" cy="45" r="14"/><rect class="so" x="12" y="33" width="46" height="24" rx="12"/><rect class="su" x="142" y="30" width="46" height="30" rx="8"/><rect class="mu" x="150" y="42" width="30" height="5" rx="2.5"/><circle class="g" cx="100" cy="12" r="7"/><rect class="mu" x="76" y="70" width="14" height="12" rx="3"/><rect class="mu" x="93" y="70" width="14" height="12" rx="3"/><rect class="mu" x="110" y="70" width="14" height="12" rx="3"/></svg></div><p class="q" data-i18n="c5q">Pixel-perfect or system-perfect?</p><p class="a" data-i18n="c5a">The system. Pixels follow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services" data-sec-id="services" aria-labelledby="svc-h" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow" data-i18n="svc.k">Services</p><h2 id="svc-h" data-i18n="svc.h">Services and prices</h2><p data-i18n="svc.p">Fixed-scope packages, also listed on my Behance profile. Prices are starting points; the final quote depends on scope.</p></div>
+    <div class="svcs">
+      <article class="card svc rv"><span class="ico"><svg class="i"><use href="#i-layout"/></svg></span><h3 data-i18n="s1h">Bilingual UX/UI design for web &amp; mobile</h3><p data-i18n="s1p">Arabic and English interfaces designed together, from flows to final screens.</p><p class="price"><span data-i18n="svc.from">From</span><b dir="ltr">US$1,500</b></p><a class="btn btn-ghost btn-sm" href="https://www.behance.net/aliabdennacer/services/930531/Bilingual-UX-UI-Design-for-Web-Mobile-Apps-Arabic-English" target="_blank" rel="noopener"><span data-i18n="svc.view">View on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></article>
+      <article class="card svc rv" style="--d:.05s"><span class="ico"><svg class="i"><use href="#i-system"/></svg></span><h3 data-i18n="s2h">Bilingual design system in Figma</h3><p data-i18n="s2p">Tokens and components in Arabic, English and RTL, built to work across products.</p><p class="price"><span data-i18n="svc.from">From</span><b dir="ltr">US$3,000</b></p><a class="btn btn-ghost btn-sm" href="https://www.behance.net/aliabdennacer/services/930535/Bilingual-Design-System-in-Figma-EN-AR-RTL-Tokens" target="_blank" rel="noopener"><span data-i18n="svc.view">View on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></article>
+      <article class="card svc rv" style="--d:.1s"><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><h3 data-i18n="s3h">Dashboard &amp; data UI design</h3><p data-i18n="s3p">Data-heavy screens that people can read and act on.</p><p class="price"><span data-i18n="svc.from">From</span><b dir="ltr">US$1,200</b></p><a class="btn btn-ghost btn-sm" href="https://www.behance.net/aliabdennacer/services/930785/Dashboard-Data-UI-Design" target="_blank" rel="noopener"><span data-i18n="svc.view">View on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></article>
+      <article class="card svc rv"><span class="ico"><svg class="i"><use href="#i-touch"/></svg></span><h3 data-i18n="s4h">Interactive prototype in Figma</h3><p data-i18n="s4p">Clickable Arabic and English prototypes that replace pages of specs.</p><p class="price"><span data-i18n="svc.from">From</span><b dir="ltr">US$600</b></p><a class="btn btn-ghost btn-sm" href="https://www.behance.net/aliabdennacer/services/930797/Interactive-Prototype-in-Figma-Arabic-English" target="_blank" rel="noopener"><span data-i18n="svc.view">View on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></article>
+      <article class="card svc rv" style="--d:.05s"><span class="ico"><svg class="i"><use href="#i-review"/></svg></span><h3 data-i18n="s5h">Arabic / RTL UX review</h3><p data-i18n="s5p">A review of your Arabic or RTL interface, with a prioritised list of fixes.</p><p class="price"><span data-i18n="svc.from">From</span><b dir="ltr">US$400</b></p><a class="btn btn-ghost btn-sm" href="https://www.behance.net/aliabdennacer/services/930789/Arabic-RTL-UX-Review" target="_blank" rel="noopener"><span data-i18n="svc.view">View on Behance</span><svg class="i i-dir"><use href="#i-ext"/></svg></a></article>
+      <article class="card svc custom rv" style="--d:.1s"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><h3 data-i18n="svc.ch">Something else in mind?</h3><p data-i18n="svc.cp">Tell me what you're building and I'll suggest a scope.</p><a class="btn btn-primary btn-sm" href="mailto:Aliabdennacer@outlook.com"><span data-i18n="svc.cc">Get in touch</span><svg class="i i-dir"><use href="#i-arrow"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact" data-sec-id="contact" aria-labelledby="ct-h" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="cta-card rv">
+      <h2 id="ct-h" data-i18n="ct.h">Have a project in mind?</h2>
+      <p data-i18n="ct.p">I'm open to freelance projects and full-time Lead UX/UI roles. Send me a short note about what you need. I reply in English, Arabic or French.</p>
+      <div class="mail-row">
+        <a class="btn btn-light" href="mailto:Aliabdennacer@outlook.com"><span dir="ltr">Aliabdennacer@outlook.com</span></a>
+        <button class="btn btn-line" type="button" id="copyMail"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="ct.copy">Copy email</span></button>
+        <a class="btn btn-line" href="https://www.behance.net/aliabdennacer" target="_blank" rel="noopener">Behance<svg class="i i-dir"><use href="#i-ext"/></svg></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/aliabdennacer" target="_blank" rel="noopener">LinkedIn<svg class="i i-dir"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> <bdi>Ali Abdennacer Echchayh</bdi> · <span data-i18n="ft.l">Available in English and Arabic, light and dark.</span></p>
+    <p><a href="#top" data-i18n="ft.top">Back to top</a></p>
+  </div>
+</footer>
+
+<!-- project details -->
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg-head"><button class="ibtn" type="button" id="dlgClose" aria-label="Close" data-i18n-aria="close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<!-- command palette -->
+<dialog id="pal" aria-label="Command palette" data-i18n-aria="pal.aria">
+  <div class="pal-in"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a command or search…" data-i18n-ph="pal.ph"><kbd>Esc</kbd></div>
+  <div class="pal-list" id="palList" role="listbox"></div>
+  <div class="pal-foot" data-i18n="pal.hint">↑↓ to navigate · Enter to run · Esc to close</div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;root.classList.add('js');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const mod=(n,m)=>((n%m)+m)%m;
+
+/* ---------------- Arabic copy (English lives in the markup) ---------------- */
+const AR={
+'skip':'تخطَّ إلى المحتوى','logo.aria':'علي عبد الناصر — الصفحة الرئيسية','nav.aria':'التنقل الرئيسي',
+'nav.work':'الأعمال','nav.about':'نبذة','nav.resume':'السيرة الذاتية','nav.process':'المنهج','nav.services':'الخدمات','nav.contact':'تواصل',
+'search':'بحث','still':'وضع السكون','theme':'تبديل المظهر','menu':'القائمة','close':'إغلاق','pal.aria':'لوحة الأوامر',
+'h.status':'متاح للعمل الحر والوظائف بدوام كامل',
+'h.h1':'منتجات بالعربية والإنجليزية، <span class="grad">تُصمَّم معًا.</span>',
+'h.lede':'أنا <bdi>Ali Abdennacer Echchayh</bdi>، قائد تصميم تجربة وواجهة المستخدم ومقيم في قطر. أصمّم منصات ثنائية اللغة وأنظمة تصميم تدعم اتجاه RTL، وأغلب عملائي جهات حكومية ومؤسسات.',
+'h.cta1':'شاهد أعمالي','h.cta2':'حمّل سيرتي الذاتية','t.y':'سنوات خبرة','t.c':'شركة وعميل','t.p':'مشروعًا منجزًا',
+'demo.aria':'عرض حي لنظام تصميم','demo.t':'جرّب نظام التصميم','demo.note':'غيّر اللون أو الزوايا أو اللغة، وسيتحدّث كل شيء معًا.',
+'about.k':'نبذة','about.h':'عشر سنوات في التصميم لمستخدمين بالعربية والإنجليزية.','about.t':'أصمّم بالعربية والإنجليزية منذ أول رسم.',
+'about.p1':'أنا قائد تصميم تجربة وواجهة المستخدم ومقيم في قطر. منذ عشر سنوات أصمّم منصات رقمية يجب أن تعمل بالعربية والإنجليزية معًا، من اليمين إلى اليسار ومن اليسار إلى اليمين، وأغلب عملائي جهات حكومية ومؤسسات.',
+'about.p2':'بدأت مسيرتي في المغرب، وأعمل أيضًا بالفرنسية. أبني نماذج تفاعلية ليجرّب الفريق الفكرة قبل أن يكتب أحد المواصفات.',
+'c.1':'ثنائي اللغة EN/AR','c.2':'أنظمة التصميم','c.3':'لوحات المؤشرات','c.4':'منتجات الذكاء الاصطناعي',
+'b.y.k':'الخبرة','b.y':'سنوات في تصميم المنتجات الرقمية','b.p.k':'أُنجز','b.p':'مشاريع لجهات حكومية ومؤسسات وتطبيقات للمستهلكين','b.c.k':'الشركات','b.c':'شركات وعملاء عملتُ معهم',
+'b.a.k':'سير العمل بالذكاء الاصطناعي','b.a':'وكيل ذكاء اصطناعي في سير عملي التصميمي','b.l.k':'اللغات','l.ar':'العربية','l.en':'الإنجليزية','l.fr':'الفرنسية','l.ar.a':'بطلاقة','l.pro.a':'مهنية',
+'b.t.k':'الدوحة · التوقيت المحلي','b.t':'أردّ بالعربية أو الإنجليزية أو الفرنسية','b.tools':'أدواتي اليومية',
+'work.k':'الأعمال','work.h':'دراسات حالة مختارة','work.p':'هذه الأعمال من ملفي على بيهانس. افتح البطاقة لملخص سريع، أو انتقل مباشرة إلى دراسة الحالة الكاملة.','work.f':'تصفية المشاريع',
+'f.all':'الكل','f.sys':'أنظمة التصميم','f.hr':'موارد بشرية ومؤسسات','f.bank':'مصرفي وجوال','f.re':'عقارات',
+'pl.sub1':'موارد بشرية · مفهوم','pl.sub2':'نظام تصميم','pl.sub3':'موارد بشرية · خدمات ذاتية','pl.sub4':'خدمة عقارية','pl.sub5':'تطبيق مصرفي',
+'m.det':'التفاصيل','m.role':'الدور','m.lead':'قائد تصميم تجربة وواجهة المستخدم','m.year':'السنة','m.scope':'النطاق','m.fields':'المجالات','m.ch':'التحدي','m.out':'النتيجة','m.link':'اطّلع على دراسة الحالة في بيهانس',
+'p1.sub':'نظام موارد بشرية ثنائي اللغة، بالإنجليزية والعربية RTL.','p1.scope':'نظام موارد بشرية، لوحات مؤشرات، واجهات ثنائية اللغة','p1.fields':'تصميم التفاعل · تجربة وواجهة المستخدم · تصميم الويب',
+'p1.ch':'جعل بيانات القوى العاملة سهلة القراءة لفرق الموارد البشرية التي تعمل بالعربية والإنجليزية.','p1.out':'نظام موارد بشرية ثنائي اللغة عُرض من البداية إلى النهاية كدراسة حالة على بيهانس.',
+'p2.sub':'نظام واجهات ثنائي اللغة قائم على رموز التصميم.','p2.scope':'رموز تصميم، مكوّنات، واجهات ثنائية اللغة','p2.fields':'تصميم التفاعل · تجربة وواجهة المستخدم · تصميم الويب',
+'p2.ch':'الحفاظ على لغة واجهة واحدة متسقة بين الإنجليزية والعربية، تقودها رموز التصميم بالكامل.','p2.out':'نظام تصميم ثنائي اللغة قائم على الرموز، ومتاح أيضًا كأصول على بيهانس.',
+'p3.sub':'مركز خدمات ذاتية للموارد البشرية، معروض كدراسة حالة في تجربة المستخدم.','p3.scope':'خدمات ذاتية للموارد البشرية، دراسة حالة','p3.fields':'تجربة وواجهة المستخدم · تصميم الويب · تصميم المنتجات',
+'p3.ch':'جمع طلبات الموارد البشرية اليومية في مركز خدمات ذاتية واحد للموظفين.','p3.out':'دراسة حالة كاملة في تجربة المستخدم لمركز الخدمات الذاتية للموارد البشرية.',
+'p4.sub':'خدمة لبيع العقارات، معروضة كدراسة حالة في تجربة المستخدم.','p4.scope':'مسار الخدمة، دراسة حالة','p4.fields':'تصميم المنتجات · تجربة وواجهة المستخدم · تصميم الويب',
+'p4.ch':'جعل بيع العقار عبر الإنترنت واضحًا وبسيطًا وموثوقًا.','p4.out':'دراسة حالة في تجربة المستخدم لمسار خدمة بيع العقار.',
+'p5.sub':'إعادة تصميم تطبيق CIH Bank للجوال.','p5.scope':'مصرفي عبر الجوال، إعادة تصميم تجربة وواجهة','p5.fields':'تجربة وواجهة المستخدم · تصميم التفاعل · تصميم الويب',
+'p5.ch':'تحسين تجربة الاستخدام اليومية لتطبيق CIH Bank المصرفي.','p5.out':'تطبيق CIH Bank للجوال بعد إعادة تصميمه وتحسين تجربة الاستخدام.',
+'more.k':'أيضًا على بيهانس','mt1':'موارد بشرية','mt2':'تطبيق جوال','mt3':'مصرفي عبر الجوال','mt4':'إعادة تصميم','mt5':'نظام تصميم',
+'res.k':'السيرة الذاتية','res.h':'ملاحظات الإصدار لعقد من العمل.','res.sum':'ست وظائف في عشر سنوات، من التصميم الجرافيكي في الرباط إلى قيادة تصميم المنصات الحكومية والمؤسسية في قطر. قدتُ فريقًا من 3 مصممين وأشرفتُ على تطويرهم.',
+'res.dl':'تحميل السيرة الذاتية (PDF)','res.latest':'الأحدث','res.cert':'الشهادات','res.edu':'التعليم','res.tools':'الأدوات',
+'j1.d':'يناير 2023 – الآن','j1.r':'مستشار أول لتصميم تجربة وواجهة المستخدم','j1.p':'الدوحة، قطر',
+'j1.u':'<li>أقود تصميم المنتجات من البداية إلى النهاية لأكثر من 20 منصة حكومية ومؤسسية للويب والجوال في قطر، من الاستكشاف والبحث إلى الواجهة النهائية.</li><li>أتولى التسليم ثنائي اللغة (إنجليزي/عربي) واتجاه RTL: تخطيطات معكوسة وخطوط عربية ومراجعة جودة التوطين.</li><li>أصمّم منتجات بالذكاء الاصطناعي، منها مساعد محادثة وتجارب صياغة المستندات، بأنماط واضحة للثقة والمراجعة والتحرير.</li><li>أصمّم لوحات مؤشرات كثيفة بالبيانات وبوابات إدارة داخلية تحوّل البيانات التنظيمية والتشغيلية المعقدة إلى شاشات واضحة.</li><li>أعدتُ تصميم مواقع معلوماتية لتصبح منتجات تعاملية بمسارات حجز وشراء ودفع إلكتروني.</li><li>أبني وأصون أنظمة تصميم في Figma (رموز ومتغيرات ومكوّنات) لتُسلّم الفرق شاشات متسقة بسرعة أكبر.</li><li>أنشأتُ سير عمل تصميم بمساعدة الذكاء الاصطناعي من 26 وكيلًا متخصصًا في 6 أقسام، يختصر الوقت من الموجز إلى نموذج قابل للاختبار.</li>',
+'j2.d':'فبراير 2020 – يناير 2023','j2.r':'مستشار أول لتصميم تجربة وواجهة المستخدم','j2.p':'الدار البيضاء، المغرب',
+'j2.u':'<li>صمّمتُ منتجات ويب وجوال لعملاء في عدة قطاعات، من البحث إلى الواجهة عالية الدقة.</li><li>أجريتُ بحوثًا واختبارات قابلية استخدام لكشف نقاط الألم والتحقق من قرارات التصميم.</li><li>سلّمتُ هياكل ومسارات مستخدم ونماذج تفاعلية لاعتماد العميل.</li>',
+'j3.d':'فبراير 2019 – فبراير 2020','j3.r':'مصمم أول لتجربة وواجهة المستخدم','j3.p':'الرباط، المغرب',
+'j3.u':'<li>قدتُ تصميم الواجهات لمنتجات رقمية مع تطبيق معايير الوصول وقابلية الاستخدام.</li><li>أجريتُ مقابلات مستخدمين واختبارات استخدام لتحسين المنتجات قبل إطلاقها.</li>',
+'j4.d':'يونيو 2018 – يناير 2019','j4.r':'مصمم تجربة وواجهة المستخدم','j4.p':'الرباط، المغرب',
+'j4.u':'<li>أعدتُ تصميم تجربة الموقع وتطبيق الجوال بناءً على بحوث المستخدمين، مما رفع تفاعل المستخدمين.</li>',
+'j5.d':'أكتوبر 2017 – مايو 2018','j5.r':'مصمم تجربة وواجهة المستخدم','j5.p':'فاس، المغرب',
+'j5.u':'<li>صمّمتُ هياكل ونماذج أولية وعملتُ مع المطورين لضمان إمكانية بناء التصاميم كما صُمّمت.</li>',
+'j6.d':'نوفمبر 2016 – أغسطس 2017','j6.r':'مصمم جرافيك / مدير مجتمع','j6.p':'الرباط، المغرب',
+'j6.u':'<li>أنتجتُ محتوى مرئيًا وأدرتُ استراتيجية وسائل التواصل، مما رفع حضور العلامة وتفاعل الجمهور.</li>',
+'cp1.t':'قيادة التصميم','cp1.d':'توجيه التصميم، وتطوير الفريق، ومراجعات التصميم، وورش أصحاب المصلحة، وتخطيط خارطة الطريق والنطاق.',
+'cp2.t':'تجربة المستخدم','cp2.d':'بحوث المستخدمين، والمقابلات، واختبارات الاستخدام، وهندسة المعلومات، ومسارات المستخدم، وخرائط الرحلة، والهياكل.',
+'cp3.t':'الواجهات والأنظمة','cp3.d':'واجهات عالية الدقة، وتصميم التفاعل، وأنظمة تصميم Figma (رموز ومتغيرات ومكوّنات وAuto Layout)، وويب وجوال متجاوبان.',
+'cp4.t':'العربية / RTL','cp4.d':'منتجات ثنائية اللغة، وعكس التخطيط RTL، والخط العربي، ومراجعة جودة التوطين.',
+'cp5.t':'إمكانية الوصول','cp5.d':'معيار WCAG 2.1 AA ومكوّنات يسهل الوصول إليها.',
+'cp6.t':'التسليم','cp6.d':'Agile/Scrum وJira وترجمة وثائق متطلبات الأعمال إلى تصميم والعمل مع محللي الأعمال والمهندسين.',
+'cp7.t':'الكود والذكاء الاصطناعي','cp7.d':'HTML وCSS وJavaScript وFigma Make وسير عمل التصميم بمساعدة الذكاء الاصطناعي مع Claude Code.',
+'cp8.t':'القطاعات','cp8.d':'القطاع الحكومي والعام، والاتصالات، والسيارات (تأجير وبيع)، والعقارات، والرياضة، ومنتجات الذكاء الاصطناعي، والاستشارات.',
+'edu.u':'<li>بكالوريوس في التسويق الرقمي<span>WESFORD Business School · 2023 – 2024</span></li><li>بكالوريوس في التسويق الرقمي والتجارة الإلكترونية<span>Supemir IT &amp; Management School · 2023 – 2024</span></li><li>دبلوم في الاتصال الرقمي والإعلام<span>Specialized Institute of Applied Technologies · 2013 – 2015</span></li>',
+'proc.k':'المنهج','proc.h':'طريقة عملي خطوة بخطوة','proc.aria':'منهج التصميم',
+'rules.k':'مبادئ','rules.h':'كيف أتخذ قرارات التصميم.',
+'c1q':'الوضوح أم الكثافة؟','c1a':'الوضوح.','c2q':'ترجمة أم انعكاس؟','c2a':'الاثنان معًا، من اليوم الأول.','c3q':'مواصفات أم نموذج؟','c3a':'النموذج أولًا، ثم المواصفات.',
+'c4q':'زخرفة أم بنية؟','c4a':'البنية أولًا. وعلى الزخرفة أن تستحق مكانها.','c5q':'دقة البكسل أم دقة النظام؟','c5a':'النظام. والبكسل يتبعه.',
+'svc.k':'الخدمات','svc.h':'الخدمات والأسعار','svc.p':'باقات بنطاق محدد، مدرجة أيضًا على ملفي في بيهانس. الأسعار نقطة بداية، ويعتمد العرض النهائي على النطاق.','svc.from':'ابتداءً من','svc.view':'عرض على بيهانس',
+'s1h':'تصميم تجربة وواجهة ثنائي اللغة للويب والجوال','s1p':'واجهات عربية وإنجليزية تُصمَّم معًا، من المسارات إلى الشاشات النهائية.',
+'s2h':'نظام تصميم ثنائي اللغة في Figma','s2p':'رموز تصميم ومكوّنات بالعربية والإنجليزية واتجاه RTL، تعمل عبر المنتجات.',
+'s3h':'تصميم لوحات المؤشرات وواجهات البيانات','s3p':'شاشات كثيفة بالبيانات يسهل قراءتها واتخاذ القرار منها.',
+'s4h':'نموذج تفاعلي في Figma','s4p':'نماذج تفاعلية بالعربية والإنجليزية تغني عن صفحات المواصفات.',
+'s5h':'مراجعة تجربة المستخدم العربية / RTL','s5p':'مراجعة لواجهتك العربية أو RTL مع قائمة إصلاحات مرتّبة بالأولوية.',
+'svc.ch':'لديك فكرة مختلفة؟','svc.cp':'أخبرني بما تبنيه وسأقترح نطاقًا مناسبًا.','svc.cc':'تواصل معي',
+'ct.h':'هل لديك مشروع في بالك؟','ct.p':'أنا متاح للمشاريع الحرة ووظائف قيادة تصميم تجربة وواجهة المستخدم بدوام كامل. أرسل لي رسالة قصيرة عمّا تحتاجه. أردّ بالعربية أو الإنجليزية أو الفرنسية.',
+'ct.copy':'نسخ البريد','ft.l':'متاح بالإنجليزية والعربية، بمظهر فاتح وداكن.','ft.top':'العودة إلى الأعلى',
+'pal.ph':'اكتب أمرًا أو ابحث…','pal.hint':'↑↓ للتنقل · Enter للتنفيذ · Esc للإغلاق'
+};
+const EN_JS={'pal.g1':'Navigate','pal.g2':'Actions','pal.empty':'No results','cmd.lang':'Switch language','cmd.theme':'Toggle light / dark','cmd.still':'Toggle still mode','cmd.copy':'Copy email','cmd.beh':'Open Behance','cmd.li':'Open LinkedIn','cmd.cv':'Download CV','toast.copied':'Email copied','nav.rules':'Principles'};
+const AR_JS={'pal.g1':'انتقال','pal.g2':'إجراءات','pal.empty':'لا نتائج','cmd.lang':'تبديل اللغة','cmd.theme':'تبديل الفاتح / الداكن','cmd.still':'تبديل وضع السكون','cmd.copy':'نسخ البريد','cmd.beh':'فتح بيهانس','cmd.li':'فتح لينكدإن','cmd.cv':'تحميل السيرة الذاتية','toast.copied':'تم نسخ البريد','nav.rules':'مبادئ'};
+const STAGES={
+en:[['Research','Interviews, field visits and audits. I learn how people actually work, and which language they think in, before I draw anything.',['Stakeholder interviews','Content & language audit','Journey maps']],
+['Define','I write the problem in one sentence, not a slide. Goals, constraints and success measures are agreed in both languages.',['Problem statements','Personas & scenarios','Success measures']],
+['Design','I design the Arabic and English screens side by side, on components that already handle direction.',['Wireframes & UI','RTL design system','Content design']],
+['Prototype','Clickable prototypes that people can try, so decisions get tested instead of argued over in a spec.',['Clickable flows','Motion studies','Stakeholder walkthroughs']],
+['Test','Usability sessions and accessibility checks in both languages. Anything that fails goes back into the design.',['Usability tests','WCAG review','Prioritised fixes']],
+['Ship','The team gets final screens, states and guidelines in one clear package, ready to build from.',['Final UI & states','Design guidelines','Review & iteration']]],
+ar:[['البحث','مقابلات وزيارات ميدانية وتدقيق. أتعلّم كيف يعمل الناس فعلًا، وبأي لغة يفكّرون، قبل أن أرسم أي شيء.',['مقابلات أصحاب المصلحة','تدقيق المحتوى واللغة','خرائط الرحلة']],
+['التحديد','أكتب المشكلة في جملة واحدة لا في شريحة. وأتفق مع الفريق على الأهداف والقيود ومقاييس النجاح باللغتين.',['صياغة المشكلات','الشخصيات والسيناريوهات','مقاييس النجاح']],
+['التصميم','أصمّم الشاشات العربية والإنجليزية جنبًا إلى جنب، على مكوّنات تتعامل مع الاتجاه من الأساس.',['الهياكل والواجهات','نظام تصميم RTL','تصميم المحتوى']],
+['النمذجة','نماذج قابلة للنقر يجرّبها الناس، فتُختبر القرارات بدل أن يُجادَل فيها على الورق.',['مسارات قابلة للنقر','دراسات الحركة','جولات مع أصحاب المصلحة']],
+['الاختبار','جلسات قابلية استخدام وفحوص وصول باللغتين. وكل ما يفشل يعود إلى التصميم.',['اختبارات الاستخدام','مراجعة WCAG','إصلاحات مرتّبة بالأولوية']],
+['التسليم','يستلم الفريق الشاشات النهائية والحالات والإرشادات في حزمة واحدة واضحة، جاهزة للبناء.',['الواجهات النهائية والحالات','إرشادات التصميم','مراجعة وتحسين']]]};
+const ART=["<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"18\" y=\"14\" width=\"96\" height=\"48\" rx=\"14\"/><text class=\"t\" x=\"66\" y=\"48\" text-anchor=\"middle\" font-size=\"26\">A</text><rect class=\"so\" x=\"126\" y=\"44\" width=\"96\" height=\"48\" rx=\"14\"/><text class=\"t\" x=\"174\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" lang=\"ar\">ع</text><circle class=\"al\" cx=\"70\" cy=\"104\" r=\"20\"/><path class=\"al\" d=\"M85 119l22 22\"/><circle class=\"a\" cx=\"70\" cy=\"104\" r=\"5\"/></svg>", "<svg viewBox=\"0 0 240 150\"><circle class=\"su\" cx=\"72\" cy=\"78\" r=\"54\"/><circle class=\"so\" cx=\"72\" cy=\"78\" r=\"36\"/><circle class=\"su\" cx=\"72\" cy=\"78\" r=\"18\"/><circle class=\"a\" cx=\"72\" cy=\"78\" r=\"7\"/><path class=\"al\" d=\"M72 78L136 30M122 28h14v14\"/><rect class=\"mu\" x=\"154\" y=\"72\" width=\"70\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"154\" y=\"92\" width=\"52\" height=\"8\" rx=\"4\"/><rect class=\"a\" x=\"154\" y=\"112\" width=\"40\" height=\"8\" rx=\"4\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"12\" y=\"22\" width=\"100\" height=\"106\" rx=\"12\"/><rect class=\"a\" x=\"24\" y=\"36\" width=\"40\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"24\" y=\"56\" width=\"76\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"24\" y=\"70\" width=\"60\" height=\"6\" rx=\"3\"/><rect class=\"so\" x=\"24\" y=\"90\" width=\"76\" height=\"26\" rx=\"8\"/><path class=\"l\" d=\"M120 12v126\" stroke-dasharray=\"4 5\" opacity=\".5\"/><rect class=\"su\" x=\"128\" y=\"22\" width=\"100\" height=\"106\" rx=\"12\"/><rect class=\"a\" x=\"176\" y=\"36\" width=\"40\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"140\" y=\"56\" width=\"76\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"156\" y=\"70\" width=\"60\" height=\"6\" rx=\"3\"/><rect class=\"so\" x=\"140\" y=\"90\" width=\"76\" height=\"26\" rx=\"8\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"28\" y=\"12\" width=\"72\" height=\"126\" rx=\"14\"/><rect class=\"so\" x=\"38\" y=\"28\" width=\"52\" height=\"30\" rx=\"6\"/><rect class=\"mu\" x=\"38\" y=\"66\" width=\"52\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"38\" y=\"78\" width=\"36\" height=\"6\" rx=\"3\"/><rect class=\"a\" x=\"38\" y=\"100\" width=\"52\" height=\"18\" rx=\"9\"/><circle class=\"al\" cx=\"76\" cy=\"109\" r=\"12\" opacity=\".5\"/><circle class=\"g\" cx=\"76\" cy=\"109\" r=\"5\"/><path class=\"al\" d=\"M110 75h22M124 67l8 8-8 8\"/><rect class=\"su\" x=\"142\" y=\"12\" width=\"72\" height=\"126\" rx=\"14\"/><rect class=\"a\" x=\"152\" y=\"28\" width=\"52\" height=\"52\" rx=\"8\"/><path class=\"ck\" d=\"M165 54l9 9 15-18\"/><rect class=\"mu\" x=\"152\" y=\"92\" width=\"52\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"152\" y=\"104\" width=\"34\" height=\"6\" rx=\"3\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"30\" y=\"14\" width=\"180\" height=\"122\" rx=\"14\"/><circle class=\"a\" cx=\"58\" cy=\"42\" r=\"10\"/><path class=\"ck\" d=\"M53 42l4 4 7-8\"/><rect class=\"mu\" x=\"80\" y=\"38\" width=\"110\" height=\"8\" rx=\"4\"/><circle class=\"a\" cx=\"58\" cy=\"76\" r=\"10\"/><path class=\"ck\" d=\"M53 76l4 4 7-8\"/><rect class=\"mu\" x=\"80\" y=\"72\" width=\"88\" height=\"8\" rx=\"4\"/><circle class=\"g\" cx=\"58\" cy=\"110\" r=\"10\"/><path class=\"l\" d=\"M58 104v7M58 115v.5\"/><rect class=\"so\" x=\"80\" y=\"106\" width=\"70\" height=\"8\" rx=\"4\"/></svg>", "<svg viewBox=\"0 0 240 150\"><path class=\"su\" d=\"M70 76l50-22 50 22v44l-50 22-50-22z\"/><path class=\"so\" d=\"M70 76l50 22 50-22-50-22z\" stroke=\"var(--border-strong)\" stroke-width=\"2\"/><path class=\"l\" d=\"M120 98v44\"/><path class=\"al\" d=\"M95 65l50 22\"/><path class=\"al\" d=\"M120 44V8M108 20l12-12 12 12\"/><circle class=\"g\" cx=\"192\" cy=\"40\" r=\"5\"/><circle class=\"a\" cx=\"48\" cy=\"48\" r=\"4\"/><circle class=\"mu\" cx=\"200\" cy=\"104\" r=\"3\"/></svg>"];
+const DEMO={
+en:{st:'In progress',ti:'Trade licence renewal',ref:'Ref',pr:'Documents verified · 70%',pay:'Pay fee',det:'Details',sw:'SMS updates',ml:'Mobile number',ph:'5xxx xxxx',ac:'Accent',an:['Maroon','Teal','Indigo','Graphite'],co:'Corners',cn:['Sharp','Soft','Round'],mo:'Mode',mn:['Light','Dark']},
+ar:{st:'قيد المعالجة',ti:'تجديد الرخصة التجارية',ref:'المرجع',pr:'تم التحقق من المستندات · 70%',pay:'دفع الرسوم',det:'التفاصيل',sw:'تنبيهات الرسائل النصية',ml:'رقم الجوال',ph:'5xxx xxxx',ac:'اللون',an:['عنابي','أخضر مزرق','نيلي','رمادي داكن'],co:'الزوايا',cn:['حادة','ناعمة','دائرية'],mo:'المظهر',mn:['فاتح','داكن']}};
+const ACC=[['#8A1538','#FFFFFF','#FF5C8A','#0B0D11'],['#0A7266','#FFFFFF','#2DD4BF','#0B0D11'],['#3B46C8','#FFFFFF','#9AA5FF','#0B0D11'],['#1F2937','#FFFFFF','#E5E7EB','#0B0D11']];
+const RAD=[4,14,24];
+const PM=[{bg:'#F6F7F9',sf:'#FFFFFF',tx:'#0F1419',mu:'#4B5563',bd:'#D5DAE1'},{bg:'#0B0D11',sf:'#12151B',tx:'#F1F3F6',mu:'#A3ABB8',bd:'#2F3744'}];
+let lang='en';
+const t=k=>lang==='ar'?(AR[k]??AR_JS[k]??EN_JS[k]):(EN_JS[k]??k);
+
+/* ---------------- i18n ---------------- */
+$$('[data-i18n]').forEach(el=>el.dataset.en=el.innerHTML);
+$$('[data-i18n-aria]').forEach(el=>el.dataset.enAria=el.getAttribute('aria-label')||'');
+$$('[data-i18n-ph]').forEach(el=>el.dataset.enPh=el.getAttribute('placeholder')||'');
+const titles={en:document.title,ar:'علي عبد الناصر — قائد تصميم تجربة وواجهة المستخدم، قطر'};
+function setLang(l,persist=true){
+  lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  $$('[data-i18n]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18n]:null;el.innerHTML=v!=null?v:el.dataset.en;});
+  $$('[data-i18n-aria]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18nAria]:null;el.setAttribute('aria-label',v!=null?v:el.dataset.enAria);});
+  $$('[data-i18n-ph]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18nPh]:null;el.setAttribute('placeholder',v!=null?v:el.dataset.enPh);});
+  document.title=titles[l];
+  const b=$('#lang');b.textContent=l==='ar'?'EN':'عربي';b.lang=l==='ar'?'en':'ar';b.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+  renderTabs();renderDemo(l);renderPal();
+  if(persist)store.set('lang',l);
+}
+$('#lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+
+/* ---------------- theme ---------------- */
+function setTheme(th,persist=true){root.dataset.theme=th;$('meta[name="theme-color"]').content=th==='dark'?'#0B0D11':'#F6F7F9';if(persist)store.set('theme',th);}
+setTheme(root.dataset.theme,false);
+$('#theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+
+/* ---------------- still mode ---------------- */
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+function setStill(on,persist=true){root.dataset.still=on?'true':'false';$('#still').setAttribute('aria-pressed',String(on));if(persist)store.set('still',on?'1':'0');}
+const ss=store.get('still');setStill(ss!==null?ss==='1':mq.matches,false);
+$('#still').addEventListener('click',()=>setStill(root.dataset.still!=='true'));
+
+/* ---------------- menu ---------------- */
+const mb=$('#menuBtn'),mp=$('#menuPanel');
+mb.addEventListener('click',()=>{const o=mp.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});
+mp.addEventListener('click',e=>{if(e.target.closest('a')){mp.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+
+/* ---------------- reveal + current section ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+const navLinks=$$('.nav-links a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.secId;navLinks.forEach(a=>a.setAttribute('aria-current',String(a.dataset.sec===id)));}}),{rootMargin:'-40% 0px -55% 0px'});
+$$('[data-sec-id]').forEach(s=>so.observe(s));
+
+/* ---------------- demo ---------------- */
+let dl='en',dAc=0,dRad=1,dMode=0,dSw=true;
+function renderDemo(l){
+  dl=l||dl;const d=DEMO[dl],b=$('#demoBody');
+  b.lang=dl;b.dir=dl==='ar'?'rtl':'ltr';
+  const grp=(k,label,names,sw)=>`<div class="ctl-g" role="group" aria-label="${label}"><span>${label}</span><div class="opts">${names.map((n,i)=>`<button type="button" class="opt" data-k="${k}" data-i="${i}">${sw?`<i class="sq" style="background:${ACC[i][0]}"></i>`:''}${n}</button>`).join('')}</div></div>`;
+  b.innerHTML=`<div class="ds"><div class="dsprev" id="dsPrev"><div class="dscard">
+    <div class="dsrow"><span class="dsbadge">${d.st}</span><span class="dsref" dir="ltr">${d.ref} TL-2041</span></div>
+    <div><h4>${d.ti}</h4><p class="dsmut">${d.pr}</p></div>
+    <div class="dsbar" role="presentation"><i></i></div>
+    <label class="dsf"><span>${d.ml}</span><input type="tel" inputmode="tel" dir="ltr" placeholder="${d.ph}" autocomplete="off"></label>
+    <div class="dssw"><span id="swl">${d.sw}</span><button type="button" class="sw" id="dSw" role="switch" aria-checked="${dSw}" aria-labelledby="swl"><i></i></button></div>
+    <div class="dsrow" style="justify-content:flex-start"><button type="button" class="dsb p" tabindex="-1">${d.pay}</button><button type="button" class="dsb g" tabindex="-1">${d.det}</button></div>
+  </div></div>
+  <div class="ctl">${grp('ac',d.ac,d.an,true)}${grp('co',d.co,d.cn)}${grp('mo',d.mo,d.mn)}</div>
+  <p class="tok" id="dTok" dir="ltr"></p></div>`;
+  applyDemo();
+  $('#dEn').setAttribute('aria-pressed',String(dl==='en'));$('#dAr').setAttribute('aria-pressed',String(dl==='ar'));
+}
+function applyDemo(){
+  const p=$('#dsPrev');if(!p)return;const m=PM[dMode],a=ACC[dAc];
+  const set=(k,v)=>p.style.setProperty(k,v);
+  set('--pbg',m.bg);set('--psf',m.sf);set('--ptx',m.tx);set('--pmu',m.mu);set('--pbd',m.bd);
+  const ac=dMode?a[2]:a[0];set('--pa',ac);set('--pf',dMode?a[3]:a[1]);set('--pr',RAD[dRad]+'px');
+  $$('#demoBody .opt').forEach(o=>{const v={ac:dAc,co:dRad,mo:dMode}[o.dataset.k];o.setAttribute('aria-pressed',String(+o.dataset.i===v));});
+  $('#dTok').textContent=`--accent: ${ac}  ·  --radius: ${RAD[dRad]}px  ·  mode: ${dMode?'dark':'light'}  ·  dir: ${dl==='ar'?'rtl':'ltr'}`;
+}
+$('#demoBody').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){const i=+o.dataset.i,k=o.dataset.k;if(k==='ac')dAc=i;else if(k==='co')dRad=i;else dMode=i;applyDemo();return;}
+  const s=e.target.closest('#dSw');if(s){dSw=!dSw;s.setAttribute('aria-checked',String(dSw));}
+});
+$('#dEn').addEventListener('click',()=>renderDemo('en'));
+$('#dAr').addEventListener('click',()=>renderDemo('ar'));
+
+/* ---------------- clock (Doha) ---------------- */
+function tick(){try{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Qatar'}).format(new Date());}catch(e){}}
+tick();setInterval(tick,20000);
+
+/* ---------------- filters ---------------- */
+$('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const f=b.dataset.f;
+  $$('.proj').forEach(p=>{p.hidden=!(f==='all'||p.dataset.cat===f);});
+});
+
+/* ---------------- project dialog ---------------- */
+const dlg=$('#dlg'),dlgBody=$('#dlgBody');
+function openProj(card){
+  const pd=$('.pd',card).cloneNode(true);pd.hidden=false;
+  const dev=$('.device',card).cloneNode(true);
+  dlgBody.replaceChildren(dev);
+  const h=$('h3',pd);h.id='dlgT';dlgBody.append(...pd.childNodes);
+  dlg.showModal();
+}
+$('#projects').addEventListener('click',e=>{
+  const card=e.target.closest('.proj');if(!card)return;
+  if(e.target.closest('[data-open]')||(e.target.closest('.device')&&!e.target.closest('a')))openProj(card);
+});
+$('#dlgClose').addEventListener('click',()=>dlg.close());
+[dlg,$('#pal')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+
+/* ---------------- process tabs ---------------- */
+let stage=0;
+function renderTabs(){
+  const S=STAGES[lang],tl=$('#tablist');
+  tl.innerHTML=S.map((s,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===stage}" aria-controls="panel" tabindex="${i===stage?0:-1}" data-i="${i}"><span class="n">0${i+1}</span>${s[0]}</button>`).join('');
+  showStage(stage,false);
+}
+function showStage(i,animate=true){
+  stage=i;const s=STAGES[lang][i];
+  $$('#tablist .tab').forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1;});
+  $('#panel').setAttribute('aria-labelledby','tab'+i);
+  $('#pNum').textContent='0'+(i+1);$('#pT').textContent=s[0];$('#pD').textContent=s[1];
+  $('#pO').innerHTML=s[2].map(x=>`<span class="chip">${x}</span>`).join('');
+  $('#pArt').innerHTML=ART[i];
+  $('#pProg').style.setProperty('--p',((i+1)/6).toFixed(3));
+  if(animate){const p=$('#panel');p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');}
+}
+$('#tablist').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showStage(+b.dataset.i);});
+$('#tablist').addEventListener('keydown',e=>{
+  const rtl=lang==='ar',next=['ArrowDown',rtl?'ArrowLeft':'ArrowRight'],prev=['ArrowUp',rtl?'ArrowRight':'ArrowLeft'];
+  let i=stage;
+  if(next.includes(e.key))i=mod(stage+1,6);else if(prev.includes(e.key))i=mod(stage-1,6);else if(e.key==='Home')i=0;else if(e.key==='End')i=5;else return;
+  e.preventDefault();showStage(i);$('#tab'+i).focus();
+});
+
+/* ---------------- toast + copy ---------------- */
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2200);}
+async function copyMail(){const m='Aliabdennacer@outlook.com';try{await navigator.clipboard.writeText(m);}catch(e){const ta=document.createElement('textarea');ta.value=m;document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();}toast(t('toast.copied'));}
+$('#copyMail').addEventListener('click',copyMail);
+
+/* ---------------- command palette ---------------- */
+const pal=$('#pal'),palIn=$('#palIn'),palList=$('#palList');
+const go=id=>()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:root.dataset.still==='true'?'auto':'smooth'});};
+const CMDS=[
+ {g:'pal.g1',k:'nav.work',run:go('work')},{g:'pal.g1',k:'nav.about',run:go('about')},{g:'pal.g1',k:'nav.resume',run:go('resume')},
+ {g:'pal.g1',k:'nav.process',run:go('process')},{g:'pal.g1',k:'nav.rules',run:go('rules')},{g:'pal.g1',k:'nav.services',run:go('services')},{g:'pal.g1',k:'nav.contact',run:go('contact')},
+ {g:'pal.g2',k:'cmd.lang',run:()=>setLang(lang==='en'?'ar':'en')},
+ {g:'pal.g2',k:'cmd.theme',run:()=>setTheme(root.dataset.theme==='dark'?'light':'dark')},
+ {g:'pal.g2',k:'cmd.still',run:()=>setStill(root.dataset.still!=='true')},
+ {g:'pal.g2',k:'cmd.copy',run:copyMail},
+ {g:'pal.g2',k:'cmd.beh',run:()=>window.open('https://www.behance.net/aliabdennacer','_blank','noopener')},
+ {g:'pal.g2',k:'cmd.li',run:()=>window.open('https://www.linkedin.com/in/aliabdennacer','_blank','noopener')},
+ {g:'pal.g2',k:'cmd.cv',run:()=>{const a=document.createElement('a');a.href='Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf';a.download='';document.body.append(a);a.click();a.remove();}}];
+const label=c=>c.k.startsWith('nav.')?($('.nav-links a[data-i18n="'+c.k+'"]')?.textContent||t(c.k)):t(c.k);
+let items=[],active=0;
+function renderPal(){
+  const q=palIn.value.trim().toLowerCase();
+  const nz=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  items=CMDS.filter(c=>!q||nz(label(c)).includes(nz(q)));
+  active=Math.min(active,Math.max(0,items.length-1));
+  if(!items.length){palList.innerHTML=`<div class="pal-empty">${t('pal.empty')}</div>`;palIn.removeAttribute('aria-activedescendant');return;}
+  let html='',g='';
+  items.forEach((c,i)=>{if(c.g!==g){g=c.g;html+=`<div class="pal-g" role="presentation">${t(g)}</div>`;}
+    html+=`<div role="option" id="po${i}" data-i="${i}" aria-selected="${i===active}">${label(c)}</div>`;});
+  palList.innerHTML=html;palIn.setAttribute('aria-activedescendant','po'+active);
+  $('#po'+active)?.scrollIntoView({block:'nearest'});
+}
+function openPal(){active=0;palIn.value='';renderPal();pal.showModal();palIn.focus();}
+function runItem(i){const c=items[i];if(!c)return;pal.close();setTimeout(c.run,60);}
+palIn.addEventListener('input',()=>{active=0;renderPal();});
+palIn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();active=mod(active+1,items.length||1);renderPal();}
+  else if(e.key==='ArrowUp'){e.preventDefault();active=mod(active-1,items.length||1);renderPal();}
+  else if(e.key==='Enter'){e.preventDefault();runItem(active);}
+});
+palList.addEventListener('click',e=>{const o=e.target.closest('[role="option"]');if(o)runItem(+o.dataset.i);});
+palList.addEventListener('mousemove',e=>{const o=e.target.closest('[role="option"]');if(o&&+o.dataset.i!==active){active=+o.dataset.i;$$('[role="option"]',palList).forEach(x=>x.setAttribute('aria-selected',String(+x.dataset.i===active)));palIn.setAttribute('aria-activedescendant','po'+active);}});
+$('#palOpen').addEventListener('click',openPal);$('#palOpen2').addEventListener('click',openPal);
+addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+  if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){e.preventDefault();pal.open?pal.close():openPal();}
+  else if(e.key==='/'&&!typing&&!pal.open&&!dlg.open){e.preventDefault();openPal();}
+});
+$('#kbdHint').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘ K':'Ctrl K';
+
+/* ---------------- init ---------------- */
+$('#yr').textContent=new Date().getFullYear();
+const q=new URLSearchParams(location.search).get('lang');
+const initial=q==='ar'||q==='en'?q:(store.get('lang')||'en');
+renderTabs();renderDemo('en');renderPal();
+if(initial==='ar')setLang('ar',false);
+})();
+</script>
+</body>
+</html>
