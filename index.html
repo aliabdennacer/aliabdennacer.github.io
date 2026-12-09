@@ -145,6 +145,14 @@ kbd{font-family:var(--font-mono);font-size:.7rem;padding:.12rem .4rem;border:1px
 .search-btn{display:none;align-items:center;gap:.6rem;height:40px;padding-inline:.9rem .5rem;border-radius:var(--r-btn);border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.875rem}
 .search-btn:hover{border-color:var(--border-strong);color:var(--text)}
 @media (min-width:760px){.search-btn{display:inline-flex}.search-only{display:none}}
+.lang-btn{display:inline-flex;align-items:center;gap:.4rem}
+.lang-wrap{position:relative}
+.lang-menu{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 8px);min-width:9.5rem;padding:.35rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:60;display:flex;flex-direction:column;gap:2px}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:40px;padding:.4rem .75rem;border-radius:var(--r-sm);font-size:.9rem;font-weight:500;color:var(--text);text-align:start}
+.lang-menu button:hover{background:var(--accent-soft)}
+.lang-menu button[aria-checked="true"]{font-weight:700;color:var(--accent-text)}
+.lang-menu button[aria-checked="true"]::after{content:"✓"}
 .lang-btn{height:40px;padding-inline:1rem;border-radius:var(--r-btn);background:var(--text);color:var(--bg);font-weight:600;font-size:.85rem}
 .menu-btn{display:inline-grid}
 @media (min-width:1000px){.menu-btn{display:none}}
@@ -514,7 +522,7 @@ html[data-still="true"] .rv{opacity:1 !important;transform:none !important}
       <button class="ibtn search-only" id="palOpen2" type="button" aria-label="Search" data-i18n-aria="search"><svg class="i"><use href="#i-search"/></svg></button>
       <button class="ibtn" id="still" type="button" aria-pressed="false" aria-label="Still mode" data-i18n-aria="still"><svg class="i"><use href="#i-motion"/></svg></button>
       <button class="ibtn" id="theme" type="button" aria-label="Switch theme" data-i18n-aria="theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
-      <button class="lang-btn" id="lang" type="button" lang="ar" aria-label="العربية">عربي</button>
+      <div class="lang-wrap"><button class="lang-btn" id="lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Language"><span id="langCur">EN</span><svg class="i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-menu" id="langMenu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" data-l="en" lang="en" aria-checked="true">English</button><button type="button" role="menuitemradio" data-l="fr" lang="fr" aria-checked="false">Français</button><button type="button" role="menuitemradio" data-l="ar" lang="ar" aria-checked="false">العربية</button></div></div>
       <button class="ibtn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu" data-i18n-aria="menu"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
     <div class="menu-panel" id="menuPanel">
@@ -549,7 +557,7 @@ html[data-still="true"] .rv{opacity:1 !important;transform:none !important}
       <div class="demo-bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="mono" data-i18n="demo.t">Try the design system</span>
-        <div class="seg" role="group" aria-label="Demo language"><button type="button" id="dEn" aria-pressed="true">EN</button><button type="button" id="dAr" aria-pressed="false" lang="ar">ع</button></div>
+        <div class="seg" role="group" aria-label="Demo language"><button type="button" id="dEn" aria-pressed="true">EN</button><button type="button" id="dFr" aria-pressed="false" lang="fr">FR</button><button type="button" id="dAr" aria-pressed="false" lang="ar">ع</button></div>
       </div>
       <div class="demo-body" id="demoBody" dir="ltr" lang="en"></div>
       <p class="demo-note mono" data-i18n="demo.note">Change the colour, corners or mode. The whole site follows.</p>
@@ -903,9 +911,107 @@ const AR={
 'ct.copy':'نسخ البريد','ft.l':'متاح بالإنجليزية والعربية، بمظهر فاتح وداكن.','ft.top':'العودة إلى الأعلى',
 'pal.ph':'اكتب أمرًا أو ابحث…','pal.hint':'↑↓ للتنقل · Enter للتنفيذ · Esc للإغلاق'
 };
+const FR={
+'skip':'Aller au contenu','logo.aria':'Ali Abdennacer Echchayh — accueil','nav.aria':'Navigation principale',
+'nav.work':'Projets','nav.about':'À propos','nav.resume':'CV','nav.process':'Méthode','nav.services':'Services','nav.contact':'Contact',
+'search':'Rechercher','still':'Mode sans animation','theme':'Changer de thème','menu':'Menu',
+'h.status':'Disponible en freelance et à temps plein',
+'h.h1':'Des produits en arabe et en anglais, <span class="grad">conçus ensemble.</span>',
+'h.lede':'Je suis <bdi>Ali Abdennacer Echchayh</bdi>, Lead UX/UI Designer basé au Qatar. Je conçois des plateformes bilingues et des design systems RTL, surtout pour des clients publics et des entreprises.',
+'h.cta1':'Voir mes projets','h.cta2':'Télécharger le CV',
+'t.y':'ans d’expérience','t.c':'entreprises et clients','t.p':'projets livrés',
+'demo.aria':'Démo du design system en direct','demo.t':'Essayez le design system','demo.note':'Changez la couleur, les angles ou le mode. Tout le site suit.',
+'about.k':'À propos','about.h':'Dix ans à concevoir pour des utilisateurs arabophones et anglophones.',
+'about.t':'Je conçois en arabe et en anglais dès les premières esquisses.',
+'about.p1':'Je suis Lead UX/UI Designer, basé au Qatar. Depuis dix ans, je conçois des plateformes numériques qui doivent fonctionner à la fois en arabe et en anglais, de droite à gauche comme de gauche à droite, surtout pour des clients publics et des entreprises.',
+'about.p2':'J’ai commencé ma carrière au Maroc et je travaille aussi en français. Je construis des prototypes interactifs pour que les équipes puissent tester une idée avant que quiconque n’écrive une spécification.',
+'c.1':'Bilingue AR/EN','c.2':'Design systems','c.3':'Tableaux de bord','c.4':'Produits IA',
+'b.y.k':'Expérience','b.y':'Années de conception de produits numériques',
+'b.p.k':'Livrés','b.p':'Projets pour des clients publics, des entreprises et le grand public',
+'b.c.k':'Entreprises','b.c':'Entreprises et clients avec qui j’ai travaillé',
+'b.a.k':'Workflow IA','b.a':'Agents IA dans mon workflow de design',
+'b.l.k':'Langues','l.ar':'Arabe','l.ar.a':'Courant','l.en':'Anglais','l.pro.a':'Professionnel','l.fr':'Français',
+'b.t.k':'Doha · heure locale','b.t':'Je réponds en français, en anglais ou en arabe','b.tools':'Outils du quotidien',
+'work.k':'Projets','work.h':'Études de cas sélectionnées',
+'work.p':'Elles viennent de mon profil Behance. Ouvrez une carte pour un résumé rapide, ou allez directement à l’étude de cas complète.',
+'work.f':'Filtrer les projets','f.all':'Tous','f.sys':'Design systems','f.hr':'RH et entreprise','f.bank':'Banque et mobile','f.re':'Immobilier',
+'pl.sub1':'Système RH · Concept','p1.sub':'Un système RH bilingue, conçu en anglais et en arabe RTL.',
+'m.det':'Détails','m.link':'Voir l’étude de cas sur Behance','m.role':'Rôle','m.lead':'Lead UX/UI Designer','m.year':'Année','m.scope':'Périmètre',
+'p1.scope':'Système RH, tableaux de bord, UI bilingue','m.fields':'Domaines','p1.fields':'Design d’interaction · UI/UX · Web design',
+'m.ch':'Défi','p1.ch':'Rendre les données RH lisibles pour des équipes qui travaillent en arabe et en anglais.',
+'m.out':'Résultat','p1.out':'Un système RH bilingue, présenté de bout en bout dans une étude de cas Behance.',
+'pl.sub2':'Design system','p2.sub':'Un système d’UI bilingue piloté par des tokens.',
+'p2.scope':'Tokens, composants, UI bilingue','p2.fields':'Design d’interaction · UI/UX · Web design',
+'p2.ch':'Garder un langage d’interface cohérent entre l’anglais et l’arabe, entièrement piloté par des tokens de design.',
+'p2.out':'Un design system bilingue piloté par des tokens, aussi disponible sous forme de ressources sur Behance.',
+'pl.sub3':'Libre-service RH','p3.sub':'Un portail RH en libre-service, présenté comme une étude de cas UX.',
+'p3.scope':'Libre-service RH, étude de cas UX','p3.fields':'UI/UX · Web design · Design produit',
+'p3.ch':'Regrouper les demandes RH courantes dans un seul portail en libre-service pour les employés.',
+'p3.out':'Une étude de cas UX complète du portail RH en libre-service.',
+'pl.sub4':'Service immobilier','p4.sub':'Un service de vente de bien immobilier, présenté comme une étude de cas UX.',
+'p4.scope':'Parcours de service, étude de cas UX','p4.fields':'Design produit · UI/UX · Web design',
+'p4.ch':'Rendre la vente d’un bien en ligne claire, simple et rassurante.',
+'p4.out':'Une étude de cas UX du parcours de vente d’un bien immobilier.',
+'pl.sub5':'Banque mobile','p5.sub':'Une refonte de l’application mobile de CIH Bank.',
+'p5.scope':'Banque mobile, refonte UX/UI','p5.fields':'UI/UX · Design d’interaction · Web design',
+'p5.ch':'Améliorer l’expérience quotidienne de l’application de banque mobile de CIH Bank.',
+'p5.out':'Une application mobile CIH Bank repensée, avec une UX améliorée.',
+'more.k':'Aussi sur Behance','mt1':'Gestion RH','mt2':'Application mobile','mt3':'Banque mobile','mt4':'Refonte','mt5':'Design system',
+'res.k':'CV','res.h':'Les notes de version d’une décennie de travail.',
+'res.sum':'Six postes en dix ans, du graphisme à Rabat à la direction du design produit de plateformes publiques et d’entreprise au Qatar. J’ai dirigé et encadré une équipe de 3 designers.',
+'res.dl':'Télécharger le CV (PDF)','res.latest':'Dernier poste',
+'j1.d':'janv. 2023 – Présent','j1.r':'Consultant Lead UX/UI','j1.p':'Doha, Qatar',
+'j1.u':'<li>Pilote la conception produit de bout en bout de plus de 20 plateformes web et mobiles publiques et d’entreprise au Qatar, de la découverte et de la recherche jusqu’à l’UI finale.</li><li>Responsable de la livraison bilingue anglais/arabe (RTL) : mises en page en miroir, typographie arabe et contrôle qualité de la localisation.</li><li>Conçois des produits propulsés par l’IA, notamment des assistants conversationnels et des expériences de rédaction de documents, avec des schémas clairs de confiance, de relecture et d’édition.</li><li>Conçois des tableaux de bord riches en données et des portails d’administration internes qui transforment des données réglementaires et opérationnelles complexes en écrans clairs.</li><li>Ai repensé des sites uniquement informatifs en produits transactionnels, avec réservation, achat et paiement en ligne.</li><li>Construis et maintiens des design systems Figma (tokens, variables, composants) pour que les équipes livrent plus vite des écrans cohérents.</li><li>Ai mis en place un workflow de design assisté par l’IA de 26 agents spécialisés répartis dans 6 départements, qui raccourcit le délai entre le brief et un prototype testable.</li>',
+'j2.d':'févr. 2020 – janv. 2023','j2.r':'Consultant UX/UI senior','j2.p':'Casablanca, Maroc',
+'j2.u':'<li>Conçu des produits web et mobiles pour des clients de plusieurs secteurs, de la recherche à l’UI haute fidélité.</li><li>Mené des recherches utilisateurs et des tests d’utilisabilité pour repérer les points de friction et valider les décisions de design.</li><li>Livré des wireframes, des parcours utilisateur et des prototypes interactifs pour la validation client.</li>',
+'j3.d':'févr. 2019 – févr. 2020','j3.r':'Designer UX/UI senior','j3.p':'Rabat, Maroc',
+'j3.u':'<li>Piloté la conception UI de produits numériques en appliquant des standards d’accessibilité et d’utilisabilité.</li><li>Mené des entretiens utilisateurs et des tests d’utilisabilité pour affiner les produits avant leur lancement.</li>',
+'j4.d':'juin 2018 – janv. 2019','j4.r':'Designer UI/UX','j4.p':'Rabat, Maroc',
+'j4.u':'<li>Repensé l’expérience du site web et de l’application mobile à partir de recherches utilisateurs, ce qui a accru l’engagement.</li>',
+'j5.d':'oct. 2017 – mai 2018','j5.r':'Designer UI/UX','j5.p':'Fès, Maroc',
+'j5.u':'<li>Conçu des wireframes et des prototypes et travaillé avec les développeurs pour que les designs soient réalisés comme prévu.</li>',
+'j6.d':'nov. 2016 – août 2017','j6.r':'Graphiste / Community Manager','j6.p':'Rabat, Maroc',
+'j6.u':'<li>Créé des contenus visuels et piloté la stratégie des réseaux sociaux, ce qui a accru la visibilité de la marque et l’engagement.</li>',
+'cp1.t':'Leadership design','cp1.d':'Direction du design, encadrement d’équipe, revues de design, ateliers avec les parties prenantes, planification de la feuille de route et du périmètre.',
+'cp2.t':'UX','cp2.d':'Recherche utilisateur, entretiens, tests d’utilisabilité, architecture de l’information, parcours utilisateur, cartographie des parcours, wireframing.',
+'cp3.t':'UI et systèmes','cp3.d':'UI haute fidélité, design d’interaction, design systems Figma (tokens, variables, composants, Auto Layout), web et mobile responsives.',
+'cp4.t':'Arabe / RTL','cp4.d':'Produits bilingues AR/EN, miroir des mises en page RTL, typographie arabe et contrôle qualité de la localisation.',
+'cp5.t':'Accessibilité','cp5.d':'WCAG 2.1 AA, composants accessibles.',
+'cp6.t':'Delivery','cp6.d':'Agile/Scrum, Jira, traduction des BRD en design, collaboration avec les analystes métier et les ingénieurs.',
+'cp7.t':'Code et IA','cp7.d':'HTML, CSS, JavaScript, Figma Make, workflows de design assistés par l’IA avec Claude Code.',
+'cp8.t':'Secteurs','cp8.d':'Secteur public et gouvernement, télécoms, automobile (location et vente), immobilier, sport, produits d’IA, conseil.',
+'res.cert':'Certifications','res.edu':'Formation',
+'edu.u':'<li>Licence en marketing digital<span>WESFORD Business School · 2023 – 2024</span></li><li>Licence en marketing digital et e-commerce<span>Supemir IT &amp; Management School · 2023 – 2024</span></li><li>Diplôme en communication numérique et médias<span>Institut Spécialisé de Technologie Appliquée · 2013 – 2015</span></li>',
+'res.tools':'Outils',
+'proc.k':'Méthode','proc.h':'Ma façon de travailler, étape par étape','proc.aria':'Processus de design',
+'rules.k':'Principes','rules.h':'Comment je prends mes décisions de design.',
+'c1q':'Clarté ou densité ?','c1a':'La clarté.','c2q':'Traduire ou mettre en miroir ?','c2a':'Les deux, dès le premier jour.',
+'c3q':'Spécification ou prototype ?','c3a':'Le prototype d’abord, puis la spécification.',
+'c4q':'Ornement ou structure ?','c4a':'La structure d’abord. La décoration doit mériter sa place.',
+'c5q':'Pixel-perfect ou system-perfect ?','c5a':'Le système. Les pixels suivent.',
+'svc.k':'Services','svc.h':'Services et tarifs',
+'svc.p':'Forfaits à périmètre défini, aussi présentés sur mon profil Behance. Les prix sont indicatifs ; le devis final dépend du périmètre.',
+'s1h':'Design UX/UI bilingue pour le web et le mobile','s1p':'Des interfaces arabes et anglaises conçues ensemble, des parcours aux écrans finaux.',
+'svc.from':'À partir de','svc.view':'Voir sur Behance',
+'s2h':'Design system bilingue dans Figma','s2p':'Tokens et composants en arabe, en anglais et en RTL, pensés pour plusieurs produits.',
+'s3h':'Design de tableaux de bord et d’interfaces de données','s3p':'Des écrans riches en données, faciles à lire et sur lesquels on peut agir.',
+'s4h':'Prototype interactif dans Figma','s4p':'Des prototypes cliquables en arabe et en anglais qui remplacent des pages de spécifications.',
+'s5h':'Audit UX arabe / RTL','s5p':'Un audit de votre interface arabe ou RTL, avec une liste de corrections classées par priorité.',
+'svc.ch':'Autre chose en tête ?','svc.cp':'Dites-moi ce que vous construisez et je vous proposerai un périmètre.','svc.cc':'Me contacter',
+'ct.h':'Un projet en tête ?','ct.p':'Je suis disponible pour des missions freelance et des postes de Lead UX/UI Designer à temps plein. Envoyez-moi un court message sur votre besoin. Je réponds en français, en anglais ou en arabe.',
+'ct.copy':'Copier l’e-mail','ft.l':'Disponible en français, en anglais et en arabe, en clair et en sombre.','ft.top':'Retour en haut','close':'Fermer',
+'pal.aria':'Palette de commandes','pal.ph':'Saisissez une commande ou une recherche…','pal.hint':'↑↓ pour naviguer · Entrée pour exécuter · Échap pour fermer'
+};
+const FR_JS={'pal.g1':'Navigation','pal.g2':'Actions','pal.empty':'Aucun résultat','cmd.lang':'Changer de langue','cmd.theme':'Basculer clair / sombre','cmd.still':'Basculer le mode sans animation','cmd.copy':'Copier l’e-mail','cmd.beh':'Ouvrir Behance','cmd.li':'Ouvrir LinkedIn','cmd.cv':'Télécharger le CV','toast.copied':'E-mail copié','nav.rules':'Principes'};
 const EN_JS={'pal.g1':'Navigate','pal.g2':'Actions','pal.empty':'No results','cmd.lang':'Switch language','cmd.theme':'Toggle light / dark','cmd.still':'Toggle still mode','cmd.copy':'Copy email','cmd.beh':'Open Behance','cmd.li':'Open LinkedIn','cmd.cv':'Download CV','toast.copied':'Email copied','nav.rules':'Principles'};
 const AR_JS={'pal.g1':'انتقال','pal.g2':'إجراءات','pal.empty':'لا نتائج','cmd.lang':'تبديل اللغة','cmd.theme':'تبديل الفاتح / الداكن','cmd.still':'تبديل وضع السكون','cmd.copy':'نسخ البريد','cmd.beh':'فتح بيهانس','cmd.li':'فتح لينكدإن','cmd.cv':'تحميل السيرة الذاتية','toast.copied':'تم نسخ البريد','nav.rules':'مبادئ'};
 const STAGES={
+fr:[['Recherche','Entretiens, visites de terrain et audits. J’apprends comment les gens travaillent vraiment, et dans quelle langue ils pensent, avant de dessiner quoi que ce soit.',['Entretiens avec les parties prenantes','Audit du contenu et de la langue','Cartes de parcours']],
+['Cadrage','J’écris le problème en une phrase, pas en une diapositive. Objectifs, contraintes et critères de réussite sont validés dans les deux langues.',['Énoncés de problème','Personas et scénarios','Critères de réussite']],
+['Design','Je conçois les écrans arabes et anglais côte à côte, sur des composants qui gèrent déjà la direction.',['Wireframes et UI','Design system RTL','Design de contenu']],
+['Prototype','Des prototypes cliquables que les gens peuvent essayer, pour tester les décisions au lieu d’en débattre dans une spécification.',['Parcours cliquables','Études de mouvement','Présentations aux parties prenantes']],
+['Test','Sessions d’utilisabilité et contrôles d’accessibilité dans les deux langues. Tout ce qui échoue retourne dans le design.',['Tests d’utilisabilité','Revue WCAG','Corrections priorisées']],
+['Livraison','L’équipe reçoit les écrans finaux, les états et les guidelines dans un seul package clair, prêt à être développé.',['UI finale et états','Guidelines de design','Revue et itération']]],
 en:[['Research','Interviews, field visits and audits. I learn how people actually work, and which language they think in, before I draw anything.',['Stakeholder interviews','Content & language audit','Journey maps']],
 ['Define','I write the problem in one sentence, not a slide. Goals, constraints and success measures are agreed in both languages.',['Problem statements','Personas & scenarios','Success measures']],
 ['Design','I design the Arabic and English screens side by side, on components that already handle direction.',['Wireframes & UI','RTL design system','Content design']],
@@ -920,6 +1026,7 @@ ar:[['البحث','مقابلات وزيارات ميدانية وتدقيق. أ
 ['التسليم','يستلم الفريق الشاشات النهائية والحالات والإرشادات في حزمة واحدة واضحة، جاهزة للبناء.',['الواجهات النهائية والحالات','إرشادات التصميم','مراجعة وتحسين']]]};
 const ART=["<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"18\" y=\"14\" width=\"96\" height=\"48\" rx=\"14\"/><text class=\"t\" x=\"66\" y=\"48\" text-anchor=\"middle\" font-size=\"26\">A</text><rect class=\"so\" x=\"126\" y=\"44\" width=\"96\" height=\"48\" rx=\"14\"/><text class=\"t\" x=\"174\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" lang=\"ar\">ع</text><circle class=\"al\" cx=\"70\" cy=\"104\" r=\"20\"/><path class=\"al\" d=\"M85 119l22 22\"/><circle class=\"a\" cx=\"70\" cy=\"104\" r=\"5\"/></svg>", "<svg viewBox=\"0 0 240 150\"><circle class=\"su\" cx=\"72\" cy=\"78\" r=\"54\"/><circle class=\"so\" cx=\"72\" cy=\"78\" r=\"36\"/><circle class=\"su\" cx=\"72\" cy=\"78\" r=\"18\"/><circle class=\"a\" cx=\"72\" cy=\"78\" r=\"7\"/><path class=\"al\" d=\"M72 78L136 30M122 28h14v14\"/><rect class=\"mu\" x=\"154\" y=\"72\" width=\"70\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"154\" y=\"92\" width=\"52\" height=\"8\" rx=\"4\"/><rect class=\"a\" x=\"154\" y=\"112\" width=\"40\" height=\"8\" rx=\"4\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"12\" y=\"22\" width=\"100\" height=\"106\" rx=\"12\"/><rect class=\"a\" x=\"24\" y=\"36\" width=\"40\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"24\" y=\"56\" width=\"76\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"24\" y=\"70\" width=\"60\" height=\"6\" rx=\"3\"/><rect class=\"so\" x=\"24\" y=\"90\" width=\"76\" height=\"26\" rx=\"8\"/><path class=\"l\" d=\"M120 12v126\" stroke-dasharray=\"4 5\" opacity=\".5\"/><rect class=\"su\" x=\"128\" y=\"22\" width=\"100\" height=\"106\" rx=\"12\"/><rect class=\"a\" x=\"176\" y=\"36\" width=\"40\" height=\"8\" rx=\"4\"/><rect class=\"mu\" x=\"140\" y=\"56\" width=\"76\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"156\" y=\"70\" width=\"60\" height=\"6\" rx=\"3\"/><rect class=\"so\" x=\"140\" y=\"90\" width=\"76\" height=\"26\" rx=\"8\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"28\" y=\"12\" width=\"72\" height=\"126\" rx=\"14\"/><rect class=\"so\" x=\"38\" y=\"28\" width=\"52\" height=\"30\" rx=\"6\"/><rect class=\"mu\" x=\"38\" y=\"66\" width=\"52\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"38\" y=\"78\" width=\"36\" height=\"6\" rx=\"3\"/><rect class=\"a\" x=\"38\" y=\"100\" width=\"52\" height=\"18\" rx=\"9\"/><circle class=\"al\" cx=\"76\" cy=\"109\" r=\"12\" opacity=\".5\"/><circle class=\"g\" cx=\"76\" cy=\"109\" r=\"5\"/><path class=\"al\" d=\"M110 75h22M124 67l8 8-8 8\"/><rect class=\"su\" x=\"142\" y=\"12\" width=\"72\" height=\"126\" rx=\"14\"/><rect class=\"a\" x=\"152\" y=\"28\" width=\"52\" height=\"52\" rx=\"8\"/><path class=\"ck\" d=\"M165 54l9 9 15-18\"/><rect class=\"mu\" x=\"152\" y=\"92\" width=\"52\" height=\"6\" rx=\"3\"/><rect class=\"mu\" x=\"152\" y=\"104\" width=\"34\" height=\"6\" rx=\"3\"/></svg>", "<svg viewBox=\"0 0 240 150\"><rect class=\"su\" x=\"30\" y=\"14\" width=\"180\" height=\"122\" rx=\"14\"/><circle class=\"a\" cx=\"58\" cy=\"42\" r=\"10\"/><path class=\"ck\" d=\"M53 42l4 4 7-8\"/><rect class=\"mu\" x=\"80\" y=\"38\" width=\"110\" height=\"8\" rx=\"4\"/><circle class=\"a\" cx=\"58\" cy=\"76\" r=\"10\"/><path class=\"ck\" d=\"M53 76l4 4 7-8\"/><rect class=\"mu\" x=\"80\" y=\"72\" width=\"88\" height=\"8\" rx=\"4\"/><circle class=\"g\" cx=\"58\" cy=\"110\" r=\"10\"/><path class=\"l\" d=\"M58 104v7M58 115v.5\"/><rect class=\"so\" x=\"80\" y=\"106\" width=\"70\" height=\"8\" rx=\"4\"/></svg>", "<svg viewBox=\"0 0 240 150\"><path class=\"su\" d=\"M70 76l50-22 50 22v44l-50 22-50-22z\"/><path class=\"so\" d=\"M70 76l50 22 50-22-50-22z\" stroke=\"var(--border-strong)\" stroke-width=\"2\"/><path class=\"l\" d=\"M120 98v44\"/><path class=\"al\" d=\"M95 65l50 22\"/><path class=\"al\" d=\"M120 44V8M108 20l12-12 12 12\"/><circle class=\"g\" cx=\"192\" cy=\"40\" r=\"5\"/><circle class=\"a\" cx=\"48\" cy=\"48\" r=\"4\"/><circle class=\"mu\" cx=\"200\" cy=\"104\" r=\"3\"/></svg>"];
 const DEMO={
+fr:{st:'En cours',ti:'Renouvellement de licence commerciale',ref:'Réf.',pr:'Documents vérifiés · 70 %',pay:'Payer les frais',det:'Détails',sw:'Notifications par SMS',ml:'Numéro de mobile',ph:'5xxx xxxx',ac:'Accent',an:['Bordeaux','Turquoise','Indigo','Graphite'],co:'Angles',cn:['Francs','Doux','Arrondis'],mo:'Mode',mn:['Clair','Sombre']},
 en:{st:'In progress',ti:'Trade licence renewal',ref:'Ref',pr:'Documents verified · 70%',pay:'Pay fee',det:'Details',sw:'SMS updates',ml:'Mobile number',ph:'5xxx xxxx',ac:'Accent',an:['Maroon','Teal','Indigo','Graphite'],co:'Corners',cn:['Sharp','Soft','Round'],mo:'Mode',mn:['Light','Dark']},
 ar:{st:'قيد المعالجة',ti:'تجديد الرخصة التجارية',ref:'المرجع',pr:'تم التحقق من المستندات · 70%',pay:'دفع الرسوم',det:'التفاصيل',sw:'تنبيهات الرسائل النصية',ml:'رقم الجوال',ph:'5xxx xxxx',ac:'اللون',an:['عنابي','أخضر مزرق','نيلي','رمادي داكن'],co:'الزوايا',cn:['حادة','ناعمة','دائرية'],mo:'المظهر',mn:['فاتح','داكن']}};
 const ACC=[
@@ -929,24 +1036,43 @@ const ACC=[
  {sw:'#1F2937',l:{a:'#1F2937',o:'#FFFFFF',s:'#E8EBEF',t:'#1F2937',g1:'#1F2937',g2:'#6B7280'},d:{a:'#E5E7EB',o:'#0B0D11',s:'#20242C',t:'#E5E7EB',g1:'#E5E7EB',g2:'#9CA3AF'}}];
 const RAD=[[2,4,6],[8,14,22],[12,22,32]],BTN=[4,12,999];
 let lang='en';
-const t=k=>lang==='ar'?(AR[k]??AR_JS[k]??EN_JS[k]):(EN_JS[k]??k);
+const DICT={ar:AR,fr:FR},JS_={en:EN_JS,ar:AR_JS,fr:FR_JS},LANGS=['en','fr','ar'],LNAME={en:'EN',fr:'FR',ar:'عربي'};
+const t=k=>(DICT[lang]?.[k]??JS_[lang]?.[k]??EN_JS[k]??k);
 
 /* ---------------- i18n ---------------- */
 $$('[data-i18n]').forEach(el=>el.dataset.en=el.innerHTML);
 $$('[data-i18n-aria]').forEach(el=>el.dataset.enAria=el.getAttribute('aria-label')||'');
 $$('[data-i18n-ph]').forEach(el=>el.dataset.enPh=el.getAttribute('placeholder')||'');
-const titles={en:document.title,ar:'علي عبد الناصر — قائد تصميم تجربة وواجهة المستخدم، قطر'};
+const titles={en:document.title,fr:'Ali Abdennacer Echchayh — Lead UX/UI Designer, Qatar',ar:'علي عبد الناصر — قائد تصميم تجربة وواجهة المستخدم، قطر'};
+const CVF={en:'Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf',ar:'Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf',fr:'Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV_FR.pdf'};
 function setLang(l,persist=true){
-  lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
-  $$('[data-i18n]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18n]:null;el.innerHTML=v!=null?v:el.dataset.en;});
-  $$('[data-i18n-aria]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18nAria]:null;el.setAttribute('aria-label',v!=null?v:el.dataset.enAria);});
-  $$('[data-i18n-ph]').forEach(el=>{const v=l==='ar'?AR[el.dataset.i18nPh]:null;el.setAttribute('placeholder',v!=null?v:el.dataset.enPh);});
+  if(!LANGS.includes(l))l='en';
+  lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';const D=DICT[l]||null;
+  $$('[data-i18n]').forEach(el=>{const v=D?D[el.dataset.i18n]:null;el.innerHTML=v!=null?v:el.dataset.en;});
+  $$('[data-i18n-aria]').forEach(el=>{const v=D?D[el.dataset.i18nAria]:null;el.setAttribute('aria-label',v!=null?v:el.dataset.enAria);});
+  $$('[data-i18n-ph]').forEach(el=>{const v=D?D[el.dataset.i18nPh]:null;el.setAttribute('placeholder',v!=null?v:el.dataset.enPh);});
   document.title=titles[l];
-  const b=$('#lang');b.textContent=l==='ar'?'EN':'عربي';b.lang=l==='ar'?'en':'ar';b.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+  $('#langCur').textContent=LNAME[l];$('#langCur').lang=l;
+  $$('#langMenu button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.l===l)));
+  $$('a[href^="Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV"]').forEach(a=>a.setAttribute('href',CVF[l]));
   renderTabs();renderDemo(l);renderPal();
   if(persist)store.set('lang',l);
 }
-$('#lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+const lb=$('#lang'),lm=$('#langMenu');
+function langMenu(open,focus){lm.hidden=!open;lb.setAttribute('aria-expanded',String(open));if(open&&focus)(lm.querySelector('[aria-checked="true"]')||lm.firstElementChild).focus();}
+lb.addEventListener('click',()=>langMenu(lm.hidden,true));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();langMenu(true,true);}});
+lm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setLang(b.dataset.l);langMenu(false);lb.focus();});
+lm.addEventListener('keydown',e=>{
+  const bs=[...lm.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus();}
+  else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus();}
+  else if(e.key==='Home'){e.preventDefault();bs[0].focus();}
+  else if(e.key==='End'){e.preventDefault();bs[bs.length-1].focus();}
+  else if(e.key==='Escape'){e.preventDefault();langMenu(false);lb.focus();}
+  else if(e.key==='Tab'){langMenu(false);}
+});
+document.addEventListener('click',e=>{if(!lm.hidden&&!e.target.closest('.lang-wrap'))langMenu(false);});
 
 /* ---------------- theme ---------------- */
 let onTheme=null;
@@ -989,7 +1115,7 @@ function renderDemo(l){
   <div class="ctl">${grp('ac',d.ac,d.an,true)}${grp('co',d.co,d.cn)}${grp('mo',d.mo,d.mn)}</div>
   <p class="tok" id="dTok" dir="ltr"></p></div>`;
   applyDemo();
-  $('#dEn').setAttribute('aria-pressed',String(dl==='en'));$('#dAr').setAttribute('aria-pressed',String(dl==='ar'));
+  $('#dEn').setAttribute('aria-pressed',String(dl==='en'));$('#dFr').setAttribute('aria-pressed',String(dl==='fr'));$('#dAr').setAttribute('aria-pressed',String(dl==='ar'));
 }
 function applyDemo(){
   const dark=root.dataset.theme==='dark',a=ACC[dAc],c=dark?a.d:a.l,r=RAD[dRad];
@@ -1008,6 +1134,7 @@ $('#demoBody').addEventListener('click',e=>{
   const s=e.target.closest('#dSw');if(s){dSw=!dSw;s.setAttribute('aria-checked',String(dSw));}
 });
 $('#dEn').addEventListener('click',()=>renderDemo('en'));
+$('#dFr').addEventListener('click',()=>renderDemo('fr'));
 $('#dAr').addEventListener('click',()=>renderDemo('ar'));
 
 /* ---------------- clock (Doha) ---------------- */
@@ -1074,13 +1201,13 @@ const go=id=>()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({
 const CMDS=[
  {g:'pal.g1',k:'nav.work',run:go('work')},{g:'pal.g1',k:'nav.about',run:go('about')},{g:'pal.g1',k:'nav.resume',run:go('resume')},
  {g:'pal.g1',k:'nav.process',run:go('process')},{g:'pal.g1',k:'nav.rules',run:go('rules')},{g:'pal.g1',k:'nav.services',run:go('services')},{g:'pal.g1',k:'nav.contact',run:go('contact')},
- {g:'pal.g2',k:'cmd.lang',run:()=>setLang(lang==='en'?'ar':'en')},
+ {g:'pal.g2',k:'cmd.lang',run:()=>setLang(LANGS[(LANGS.indexOf(lang)+1)%3])},
  {g:'pal.g2',k:'cmd.theme',run:()=>setTheme(root.dataset.theme==='dark'?'light':'dark')},
  {g:'pal.g2',k:'cmd.still',run:()=>setStill(root.dataset.still!=='true')},
  {g:'pal.g2',k:'cmd.copy',run:copyMail},
  {g:'pal.g2',k:'cmd.beh',run:()=>window.open('https://www.behance.net/aliabdennacer','_blank','noopener')},
  {g:'pal.g2',k:'cmd.li',run:()=>window.open('https://www.linkedin.com/in/aliabdennacer','_blank','noopener')},
- {g:'pal.g2',k:'cmd.cv',run:()=>{const a=document.createElement('a');a.href='Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV.pdf';a.download='';document.body.append(a);a.click();a.remove();}}];
+ {g:'pal.g2',k:'cmd.cv',run:()=>{const a=document.createElement('a');a.href=CVF[lang];a.download='';document.body.append(a);a.click();a.remove();}}];
 const label=c=>c.k.startsWith('nav.')?($('.nav-links a[data-i18n="'+c.k+'"]')?.textContent||t(c.k)):t(c.k);
 let items=[],active=0;
 function renderPal(){
@@ -1116,9 +1243,9 @@ $('#kbdHint').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.u
 /* ---------------- init ---------------- */
 $('#yr').textContent=new Date().getFullYear();
 const q=new URLSearchParams(location.search).get('lang');
-const initial=q==='ar'||q==='en'?q:(store.get('lang')||'en');
+const initial=LANGS.includes(q)?q:(store.get('lang')||'en');
 renderTabs();renderDemo('en');renderPal();
-if(initial==='ar')setLang('ar',false);
+if(initial!=='en')setLang(initial,false);
 })();
 </script>
 </body>
