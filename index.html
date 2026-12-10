@@ -306,6 +306,13 @@ kbd{font-family:var(--font-mono);font-size:.7rem;padding:.12rem .4rem;border:1px
 .more a:hover{padding-inline:.9rem;background:var(--surface)}
 .more .t{font-family:var(--font-display);font-weight:500;font-size:1.1rem;letter-spacing:-.02em}
 .more .mono{color:var(--muted)}
+.more a{grid-template-columns:3.75rem 1fr auto}
+.more .th{width:3.75rem;height:2.75rem;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2);display:grid;place-items:center;color:var(--muted)}
+.more .th img{width:100%;height:100%;object-fit:cover;display:block}
+.more a.btn{display:inline-flex;border:1px solid var(--border-strong);padding:.7rem 1.25rem}
+.more a.btn:hover{padding-inline:1.25rem}
+.more-cta{margin-block-start:1.5rem}
+@media(max-width:560px){.more a{grid-template-columns:3.25rem 1fr}.more a>.mono:last-child{grid-column:2}}
 
 /* dialog */
 dialog{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text);padding:0;max-width:min(920px,calc(100vw - 2rem));width:100%;max-height:calc(100dvh - 2rem);box-shadow:var(--shadow-lg);overflow:auto}
@@ -695,11 +702,14 @@ html[data-still="true"] .rv{opacity:1 !important;transform:none !important}
 
     <div class="more rv">
       <h3 data-i18n="more.k">Also on Behance</h3>
+      <div id="moreList">
       <a href="https://www.behance.net/gallery/85294879/UXUI-Project-for-RH-Management" target="_blank" rel="noopener"><span class="mono">06</span><span class="t">UX/UI Project for RH Management</span><span class="mono" data-i18n="mt1">HR management</span></a>
       <a href="https://www.behance.net/gallery/89784689/Train-Reservation-App-ONCF-UIUX-Design" target="_blank" rel="noopener"><span class="mono">07</span><span class="t">Train Reservation App ONCF - UI/UX Design</span><span class="mono" data-i18n="mt2">Mobile app</span></a>
       <a href="https://www.behance.net/gallery/151106689/Swipe-Banking-App-for-Teenagers-(UX-Case-Study)" target="_blank" rel="noopener"><span class="mono">08</span><span class="t">Swipe - Banking App for Teenagers (UX Case Study)</span><span class="mono" data-i18n="mt3">Mobile banking</span></a>
       <a href="https://www.behance.net/gallery/151122219/Redesigned-JDC-(UXUI)" target="_blank" rel="noopener"><span class="mono">09</span><span class="t">Redesigned JDC (UX/UI)</span><span class="mono" data-i18n="mt4">Redesign</span></a>
       <a href="https://www.behance.net/gallery/100590603/Sapphire-Design-System-UI-Kit" target="_blank" rel="noopener"><span class="mono">10</span><span class="t">Sapphire Design System - UI Kit</span><span class="mono" data-i18n="mt5">Design system</span></a>
+    </div>
+      <p class="more-cta"><a class="btn btn-ghost" href="https://www.behance.net/aliabdennacer" target="_blank" rel="noopener"><span data-i18n="more.all">View all projects on Behance</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </div>
 </section>
@@ -872,7 +882,7 @@ const AR={
 'p4.ch':'جعل بيع العقار عبر الإنترنت واضحًا وبسيطًا وموثوقًا.','p4.out':'دراسة حالة في تجربة المستخدم لمسار خدمة بيع العقار.',
 'p5.sub':'إعادة تصميم تطبيق CIH Bank للجوال.','p5.scope':'مصرفي عبر الجوال، إعادة تصميم تجربة وواجهة','p5.fields':'تجربة وواجهة المستخدم · تصميم التفاعل · تصميم الويب',
 'p5.ch':'تحسين تجربة الاستخدام اليومية لتطبيق CIH Bank المصرفي.','p5.out':'تطبيق CIH Bank للجوال بعد إعادة تصميمه وتحسين تجربة الاستخدام.',
-'more.k':'أيضًا على بيهانس','mt1':'موارد بشرية','mt2':'تطبيق جوال','mt3':'مصرفي عبر الجوال','mt4':'إعادة تصميم','mt5':'نظام تصميم',
+'more.k':'أيضًا على بيهانس','more.all':'عرض كل المشاريع على بيهانس','mt1':'موارد بشرية','mt2':'تطبيق جوال','mt3':'مصرفي عبر الجوال','mt4':'إعادة تصميم','mt5':'نظام تصميم',
 'res.k':'السيرة الذاتية','res.h':'ملاحظات الإصدار لعقد من العمل.','res.sum':'ست وظائف في عشر سنوات، من التصميم الجرافيكي في الرباط إلى قيادة تصميم المنصات الحكومية والمؤسسية في قطر. قدتُ فريقًا من 3 مصممين وأشرفتُ على تطويرهم.',
 'res.dl':'تحميل السيرة الذاتية (PDF)','res.latest':'الأحدث','res.cert':'الشهادات','res.edu':'التعليم','res.tools':'الأدوات',
 'j1.d':'يناير 2023 – الآن','j1.r':'مستشار أول لتصميم تجربة وواجهة المستخدم','j1.p':'الدوحة، قطر',
@@ -956,7 +966,7 @@ const FR={
 'p5.scope':'Banque mobile, refonte UX/UI','p5.fields':'UI/UX · Design d’interaction · Web design',
 'p5.ch':'Améliorer l’expérience quotidienne de l’application de banque mobile de CIH Bank.',
 'p5.out':'Une application mobile CIH Bank repensée, avec une UX améliorée.',
-'more.k':'Aussi sur Behance','mt1':'Gestion RH','mt2':'Application mobile','mt3':'Banque mobile','mt4':'Refonte','mt5':'Design system',
+'more.k':'Aussi sur Behance','more.all':'Voir tous les projets sur Behance','mt1':'Gestion RH','mt2':'Application mobile','mt3':'Banque mobile','mt4':'Refonte','mt5':'Design system',
 'res.k':'CV','res.h':'Les notes de version d’une décennie de travail.',
 'res.sum':'Six postes en dix ans, du graphisme à Rabat à la direction du design produit de plateformes publiques et d’entreprise au Qatar. J’ai dirigé et encadré une équipe de 3 designers.',
 'res.dl':'Télécharger le CV (PDF)','res.latest':'Dernier poste',
@@ -1055,7 +1065,7 @@ function setLang(l,persist=true){
   $('#langCur').textContent=LNAME[l];$('#langCur').lang=l;
   $$('#langMenu button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.l===l)));
   $$('a[href^="Ali_Abdennacer_Echchayh_Lead_UX_UI_Designer_CV"]').forEach(a=>a.setAttribute('href',CVF[l]));
-  renderTabs();renderDemo(l);renderPal();
+  renderTabs();renderDemo(l);renderPal();renderBehance();
   if(persist)store.set('lang',l);
 }
 const lb=$('#lang'),lm=$('#langMenu');
@@ -1136,6 +1146,23 @@ $('#demoBody').addEventListener('click',e=>{
 $('#dEn').addEventListener('click',()=>renderDemo('en'));
 $('#dFr').addEventListener('click',()=>renderDemo('fr'));
 $('#dAr').addEventListener('click',()=>renderDemo('ar'));
+
+/* ---------------- Also on Behance (auto-updated from behance.json) ---------------- */
+const FEATURED=['228845879','231305439','259282335','259344967','86984923'];
+let behance=null;
+function renderBehance(){
+  const box=$('#moreList');if(!box||!behance)return;
+  const loc={en:'en-GB',fr:'fr-FR',ar:'ar-u-nu-latn'}[lang]||'en-GB';
+  const list=behance.filter(p=>!FEATURED.includes(String(p.id))).slice(0,6);
+  if(!list.length)return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML=list.map((p,i)=>{
+    let d='';try{if(p.date)d=new Intl.DateTimeFormat(loc,{month:'short',year:'numeric'}).format(new Date(p.date));}catch(e){}
+    const th=p.image?`<span class="th"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.className='th mono';this.parentNode.textContent='${String(i+1).padStart(2,'0')}'"></span>`:`<span class="th mono">${String(i+1).padStart(2,'0')}</span>`;
+    return `<a href="${esc(p.url)}" target="_blank" rel="noopener">${th}<span class="t"><bdi>${esc(p.title)}</bdi></span><span class="mono">${esc(d)}</span></a>`;
+  }).join('');
+}
+fetch('behance.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.items)&&j.items.length){behance=j.items;renderBehance();}}).catch(()=>{});
 
 /* ---------------- clock (Doha) ---------------- */
 function tick(){try{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Qatar'}).format(new Date());}catch(e){}}
