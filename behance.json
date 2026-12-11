@@ -1,12 +1,83 @@
 {
-  "updated": "2026-12-10T08:00:00Z",
+  "updated": "2026-12-11T21:57:41Z",
   "source": "https://www.behance.net/feeds/user?username=aliabdennacer",
   "items": [
-    {"id":"259743003","title":"Masroof · مصروف: Expense tracker that fills itself in","url":"https://www.behance.net/gallery/259743003/Masroof-Expense-tracker-that-fills-itself-in","image":"https://mir-s3-cdn-cf.behance.net/projects/404/b2ab9a259743003.Y3JvcCwyNTU2LDIwMDAsMTIwLDA.png","date":"2026-12-10T07:13:33Z"},
-    {"id":"85294879","title":"UX/UI Project for RH Management","url":"https://www.behance.net/gallery/85294879/UXUI-Project-for-RH-Management","image":"https://mir-s3-cdn-cf.behance.net/projects/404/f0c82685294879.Y3JvcCwxMDA3LDc4OCwzNTksMA.jpg","date":"2019-09-10T14:17:28Z"},
-    {"id":"89784689","title":"Train Reservation App ONCF - UI/UX Design","url":"https://www.behance.net/gallery/89784689/Train-Reservation-App-ONCF-UIUX-Design","image":"https://mir-s3-cdn-cf.behance.net/projects/404/b0d8eb89784689.Y3JvcCw3OTI2LDYyMDAsMzksMA.jpg","date":"2019-12-23T11:07:41Z"},
-    {"id":"151106689","title":"Swipe - Banking App for Teenagers (UX Case Study)","url":"https://www.behance.net/gallery/151106689/Swipe-Banking-App-for-Teenagers-(UX-Case-Study)","image":"","date":""},
-    {"id":"151122219","title":"Redesigned JDC (UX/UI)","url":"https://www.behance.net/gallery/151122219/Redesigned-JDC-(UXUI)","image":"","date":""},
-    {"id":"100590603","title":"Sapphire Design System - UI Kit","url":"https://www.behance.net/gallery/100590603/Sapphire-Design-System-UI-Kit","image":"","date":""}
+    {
+      "id": "259743003",
+      "title": "Masroof · ?????: Expense tracker that fills itself in",
+      "url": "https://www.behance.net/gallery/259743003/Masroof-Expense-tracker-that-fills-itself-in",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/b2ab9a259743003.Y3JvcCwyNTU2LDIwMDAsMTIwLDA.png",
+      "date": "2026-12-10T07:13:33Z"
+    },
+    {
+      "id": "259344967",
+      "title": "Meridian HR: a bilingual HR system",
+      "url": "https://www.behance.net/gallery/259344967/Meridian-HR-a-bilingual-HR-system",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/73a789259344967.Y3JvcCw5NTcsNzQ4LDEzNyww.jpg",
+      "date": "2026-12-02T07:58:34Z"
+    },
+    {
+      "id": "259282335",
+      "title": "Unknown Design System: Bilingual, Token-Driven UI",
+      "url": "https://www.behance.net/gallery/259282335/Unknown-Design-System-Bilingual-Token-Driven-UI",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/e1b006259282335.Y3JvcCwyNTU2LDIwMDAsMTIwLDA.jpg",
+      "date": "2026-12-01T05:31:36Z"
+    },
+    {
+      "id": "231305439",
+      "title": "Sell Property Service - SAK (UX Case Study)",
+      "url": "https://www.behance.net/gallery/231305439/Sell-Property-Service-SAK-%28UX-Case-Study%29",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/fbb406231305439.Y3JvcCwxNTYxLDEyMjAsMCww.jpg",
+      "date": "2025-07-28T08:05:25Z"
+    },
+    {
+      "id": "228845879",
+      "title": "Sahl QAF ? HR Self Services Hub (UX Case Study)",
+      "url": "https://www.behance.net/gallery/228845879/Sahl-QAF-HR-Self-Services-Hub-%28UX-Case-Study%29",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/10276a228845879.Y3JvcCwxNTc4LDEyMzQsMCwxOQ.jpg",
+      "date": "2025-07-22T09:48:00Z"
+    },
+    {
+      "id": "151106689",
+      "title": "Swipe - Banking App for Teenagers (UX Case Study)",
+      "url": "https://www.behance.net/gallery/151106689/Swipe-Banking-App-for-Teenagers-%28UX-Case-Study%29",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/bf5515151106689.Y3JvcCwxNDAwLDEwOTUsMCww.jpg",
+      "date": "2022-08-31T09:24:45Z"
+    },
+    {
+      "id": "151122219",
+      "title": "Redesigned JDC (UX/UI)",
+      "url": "https://www.behance.net/gallery/151122219/Redesigned-JDC-%28UXUI%29",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/c4a720151122219.Y3JvcCwxOTIwLDE1MDEsMCww.jpg",
+      "date": "2022-08-31T09:24:24Z"
+    },
+    {
+      "id": "100590603",
+      "title": "Sapphire Design System - UI Kit",
+      "url": "https://www.behance.net/gallery/100590603/Sapphire-Design-System-UI-Kit",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/9b6e68100590603.Y3JvcCwxMDczLDg0MCwwLDA.jpg",
+      "date": "2020-07-13T14:05:40Z"
+    },
+    {
+      "id": "89784689",
+      "title": "Train Reservation App ONCF - UI/UX Design",
+      "url": "https://www.behance.net/gallery/89784689/Train-Reservation-App-ONCF-UIUX-Design",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/b0d8eb89784689.Y3JvcCw3OTI2LDYyMDAsMzksMA.jpg",
+      "date": "2019-12-23T11:07:41Z"
+    },
+    {
+      "id": "86984923",
+      "title": "CIH Bank App Redesign UI/UX",
+      "url": "https://www.behance.net/gallery/86984923/CIH-Bank-App-Redesign-UIUX",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/8ae61186984923.Y3JvcCwzMDY4LDI0MDAsNjgsMA.jpg",
+      "date": "2019-10-18T15:46:56Z"
+    },
+    {
+      "id": "85294879",
+      "title": "UX/UI Project for RH Management",
+      "url": "https://www.behance.net/gallery/85294879/UXUI-Project-for-RH-Management",
+      "image": "https://mir-s3-cdn-cf.behance.net/projects/404/f0c82685294879.Y3JvcCwxMDA3LDc4OCwzNTksMA.jpg",
+      "date": "2019-09-10T14:17:28Z"
+    }
   ]
 }
